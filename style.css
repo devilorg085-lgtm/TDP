@@ -27,10 +27,10 @@ button,input,textarea{font:inherit;color:inherit}button{background:none;border:0
 .cta a:active,.q:active{filter:brightness(1.25)}
 #shots{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 12px 10px;flex:0 0 auto;height:clamp(125px,25vh,310px);scroll-snap-type:x proximity;scrollbar-width:none}
 #shots::-webkit-scrollbar{display:none}
-.strip{display:flex;flex:0 0 auto;height:100%;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 18px #000b}
-.strip::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #b79cff66;pointer-events:none}
-.strip button{height:100%;padding:0;scroll-snap-align:start;flex:0 0 auto}
-.strip img{height:100%;width:auto;display:block}
+.slide{flex:0 0 auto;height:100%;padding:0;display:flex;align-items:center;scroll-snap-align:center}
+.slide img{display:block;width:auto;height:auto;max-height:100%;max-width:calc(100vw - 40px);border-radius:18px;box-shadow:0 0 0 1px #b79cff66,0 8px 18px #000b}
+.slide.empty-slide{width:70vw;max-width:360px;justify-content:center;border-radius:18px;border:1px dashed #6d5aa8;color:#a49fb8;pointer-events:none}
+a.row{color:inherit;text-decoration:none}
 #faq{flex-shrink:0;padding:2px 6vw 10px}
 .item{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,transparent,#777 15%,#999 50%,#777 85%,transparent) 1}
 .item:last-child{border:0}

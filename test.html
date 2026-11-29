@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="theme-color" content="#07060b"><title>TPD synag</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;background:#07060b;color:#e9e6f2;font:15px TSans,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+@font-face{font-family:TSans;src:url(sans-latin-400.woff2);font-display:swap}
+@font-face{font-family:TSans;src:url(sans-latin-ext-400.woff2);font-display:swap;unicode-range:U+0100-02AF}
+header{display:flex;align-items:center;gap:6px;padding:8px;border-bottom:1px solid #2f2942}
+header a,header button{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;border:0;border-radius:12px;background:none;color:inherit;font:inherit}
+header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header b{margin-right:auto;font-size:18px}
+header #run,header #again{background:#6d28d9;color:#fff;padding:0 16px;gap:8px;font-weight:700}
+#ed{flex:1;min-height:0;display:flex;font:15px/22px ui-monospace,"Roboto Mono",monospace}
+#nums{width:38px;overflow:hidden;background:#100d18;color:#645d7d;text-align:right;padding:8px 8px 40px 0;white-space:pre;flex-shrink:0}
+#wrap{flex:1;position:relative;min-width:0}
+#hl,#code{position:absolute;inset:0;width:100%;height:100%;padding:8px 10px 40px;font:inherit;white-space:pre;tab-size:4;letter-spacing:0;font-variant-ligatures:none}
+#hl{overflow:hidden;pointer-events:none}
+#code{background:transparent;color:transparent;caret-color:#fff;border:0;outline:0;resize:none;overflow:auto}
+#code::selection{background:#8b5cf655}
+.k{color:#c792ea}.s{color:#a5d6a7}.n{color:#ffb86c}.c{color:#706a85}.d{color:#67d4f5}
+#keys{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#100d18;flex-shrink:0}
+#keys button{flex-shrink:0;background:#231d35;color:inherit;border:0;border-radius:8px;min-width:38px;height:38px;padding:0 11px;white-space:nowrap;font-family:monospace}
+#run-view{position:fixed;inset:0;background:#07060b;display:none;flex-direction:column;z-index:2}
+#run-view.on{display:flex}
+#screen{flex:1;min-height:0;display:flex}
+iframe{flex:1;border:0;width:100%;height:100%}
+</style></head><body>
+<header><a href="index.html" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><b>TPD synag</b><button type="button" id="run"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Işlet</button></header>
+<div id="ed"><div id="nums"></div><div id="wrap"><pre id="hl"></pre><textarea id="code" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Kod"></textarea></div></div>
+<div id="keys"></div>
+<div id="run-view"><header><button type="button" id="close" aria-label="Ýap"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Netije</b><button type="button" id="again">Täzeden</button></header><div id="screen"></div></div>
+<script>
+const $=id=>document.getElementById(id),code=$('code'),hl=$('hl'),nums=$('nums');
+let bad=0;
+/*CORE*/
+const norm=s=>s.toLowerCase().replace(/[ýňşöüäçž]/g,c=>({'ý':'y','ň':'n','ş':'s','ö':'o','ü':'u','ä':'a','ç':'c','ž':'z'}[c]));
+class TErr extends Error{constructor(m,l){super(m);this.line=l}}
+const STOP={};
+const COLORS={gyzyl:'#ef4444',yasyl:'#22c55e',gok:'#3b82f6',sary:'#facc15',gara:'#000000',ak:'#ffffff',cal:'#9ca3af',gulgune:'#ec4899',melewse:'#a855f7',mamis:'#f97316',gonur:'#92400e'};
+const RESERVED=new Set('baslangyc sony eger bolmasa gaytala her boldy is gaytar dur gec we ya-da dal dogry yalan yaz'.split(' '));
+
+function lex(text,n){
+  const re=/\s*(?:(#|\/\/|<--).*|("[^"]*"|“[^”]*”)|(\d+(?:\.\d+)?)|(ýa-da|ya-da)(?![\p{L}\p{N}_])|([\p{L}_][\p{L}\p{N}_]*)|(<=|>=|!=|[-+*\/%=<>(),\[\]])|(\S))/giuy;
+  const t=[];let m;
+  while((m=re.exec(text))){
+    if(m[1])break;
+    if(m[2])t.push({k:'str',v:m[2].slice(1,-1)});
+    else if(m[3])t.push({k:'num',v:+m[3]});
+    else if(m[4])t.push({k:'id',v:'ýa-da',n:'ya-da'});
+    else if(m[5])t.push({k:'id',v:m[5],n:norm(m[5])});
+    else if(m[6])t.push({k:'op',v:m[6]});
+    else throw new TErr(m[7]==='"'?'Dyrnak ýapylmandyr':'Näbelli belgi: '+m[7],n);
+  }
+  return t;
+}
+
+function expr(t,i,line){
+  const levels=[['ya-da'],['we'],['=','!=','<','>','<=','>='],['+','-'],['*','/','%']];
+  const key=x=>x&&(x.k==='op'?x.v:x.k==='id'?x.n:null);
+  const is=v=>t[i]&&t[i].k==='op'&&t[i].v===v;
+  function bin(l){
+    if(l===levels.length)return unary();
+    let a=bin(l+1);
+    while(levels[l].includes(key(t[i]))){const o=key(t[i++]);a={o,a,b:bin(l+1)}}
+    return a;
+  }
+  function items(close){
+    const a=[];
+    while(!is(close)){
+      if(!t[i])throw new TErr('"'+close+'" ýetenok',line);
+      a.push(bin(0));
+      if(is(','))i++;else if(!is(close))throw new TErr('"," ýa-da "'+close+'" gerek',line);
+    }
+    i++;return a;
+  }
+  function unary(){
+    const x=t[i++];
+    if(!x)throw new TErr('Setir doly däl',line);
+    if(x.k==='op'&&x.v==='-')return{o:'neg',a:unary()};
+    if(x.k==='id'&&x.n==='dal')return{o:'not',a:bin(2)};
+    let e;
+    if(x.k==='num'||x.k==='str')e={v:x.v};
+    else if(x.k==='op'&&x.v==='('){e=bin(0);if(!is(')'))throw new TErr('")" ýetenok',line);i++}
+    else if(x.k==='op'&&x.v==='[')e={list:items(']')};
+    else if(x.k==='id'){
+      if(x.n==='dogry')e={v:true};
+      else if(x.n==='yalan')e={v:false};
+      else if((x.n==='san'||x.n==='jogap')&&t[i]&&t[i].k==='str')e={special:x.n,a:unary()};
+      else if(RESERVED.has(x.n))throw new TErr('Bu söz bu ýerde ulanylmaýar: '+x.v,line);
+      else if(is('(')){i++;e={call:x.n,name:x.v,args:items(')')}}
+      else e={id:x.n,name:x.v};
+    }else throw new TErr('Nädogry ýazylan: '+x.v,line);
+    while(is('[')){i++;const k=bin(0);if(!is(']'))throw new TErr('"]" ýetenok',line);i++;e={at:e,k}}
+    return e;
+  }
+  const e=bin(0);return[e,i];
+}
+function whole(t,line){const[e,i]=expr(t,0,line);if(i<t.length)throw new TErr('Artykmaç söz: '+t[i].v,line);return e}
+function argList(t,line){
+  // salamla("a", 2) we salamla "a", 2 ikisi hem bolýar
+  if(t.length&&t[0].v==='('&&t[0].k==='op'){
+    let d=0,j=0;
+    for(;j<t.length;j++){if(t[j].k!=='op')continue;if(t[j].v==='(')d++;else if(t[j].v===')'&&--d===0)break}
+    if(j===t.length-1)t=t.slice(1,-1);
+  }
+  const a=[];let i=0;
+  while(i<t.length){const[e,j]=expr(t,i,line);a.push(e);i=j;if(t[i]&&t[i].v===',')i++}
+  return a;
+}
+
+function parse(src){
+  const L=[];
+  src.split('\n').forEach((s,i)=>{const tok=lex(s,i+1);if(tok.length)L.push({n:i+1,t:tok})});
+  const word=l=>l&&l.t[0].k==='id'?l.t[0].n:'';
+  if(word(L[0])!=='baslangyc')throw new TErr('Programma "başlangyç" bilen başlamaly',L[0]?L[0].n:1);
+  const last=L[L.length-1];
+  if(L.length<2||word(last)!=='sony')throw new TErr('Programmanyň ahyrynda "soňy" ýok',last.n);
+  let p=1,title='';const end=L.length-1,funcs={};
+  const closes=(l,w)=>word(l)===w&&l.t[1]&&l.t[1].v==='/';
+  if(word(L[p])==='bas'){
+    const head=L[p++];
+    while(p<end&&!closes(L[p],'bas')){
+      const l=L[p++];
+      if(word(l)==='at'&&l.t[1]&&l.t[1].k==='str')title=l.t[1].v;
+      else throw new TErr('Baş bölüminde diňe: at "..."',l.n);
+    }
+    if(p>=end)throw new TErr('"baş/" ýok',head.n);
+    p++;
+  }
+  function block(h,orElse){
+    const out=[];
+    for(;;){
+      if(p>=end)throw new TErr('"boldy" ýok ('+h.t[0].v+' üçin)',h.n);
+      const w=word(L[p]);
+      if(w==='boldy'){p++;return out}
+      if(orElse&&w==='bolmasa')return out;
+      out.push(stmt());
+    }
+  }
+  function ifNode(l,cond){
+    if(!cond.length)throw new TErr('"eger"-den soň şert ýok',l.n);
+    const n={s:'if',line:l.n,c:whole(cond,l.n),a:null,b:[]};
+    n.a=block(l,true);
+    if(word(L[p-1])!=='boldy'){
+      const e=L[p++];
+      if(e.t.length===1)n.b=block(e,false);
+      else if(e.t[1].n==='eger')n.b=[ifNode(e,e.t.slice(2))];
+      else throw new TErr('"bolmasa"-dan soň diňe "eger" bolup biler',e.n);
+    }
+    return n;
+  }
+  function style(l){
+    const k=word(l),v=l.t.slice(1).filter(x=>x.v!==',').map(x=>x.k==='id'?x.n:x.v),n=v[0];
+    const bad=m=>{throw new TErr(m,l.n)};
+    if(!v.length)bad('Görnüşiň bahasy ýok: '+l.t[0].v);
+    const color=c=>COLORS[norm(String(c))]||(/^#([0-9a-f]{3}){1,2}$/i.test(c)?c:bad('Näbelli reňk: '+c));
+    const px=x=>typeof x==='number'?x+'px':bad('San gerek, mysal: 10 pks');
+    const pick=(map,x)=>map[x]!==undefined?map[x]:bad('Näbelli baha: '+x);
+    switch(k){
+      case'renk':return{color:color(n)};
+      case'fon':return{background:color(n)};
+      case'ululyk':return{fontSize:typeof n==='number'?px(n):pick({kici:'13px',orta:'17px',ortaca:'17px',uly:'28px'},n)};
+      case'galynlyk':return{fontWeight:pick({ince:'300',orta:'500',ortaca:'500',yogyn:'800'},n)};
+      case'yerlesis':{
+        const o={};
+        for(const x of v){
+          if(x==='cep')o.alignSelf='flex-start';else if(x==='orta')o.alignSelf='center';else if(x==='sag')o.alignSelf='flex-end';
+          else if(x==='asak')o.marginTop='auto';else if(x==='yokary')o.order='-1';else bad('Näbelli ýer: '+x);
+        }
+        return o;
+      }
+      case'bosluk':return{margin:px(n)};
+      case'icbosluk':return{padding:px(n)};
+      case'burc':return{borderRadius:px(n)};
+      case'in':return{width:px(n)};
+      case'boy':return{height:px(n)};
+      default:bad('Näbelli görnüş: '+l.t[0].v);
+    }
+  }
+  function stmt(){
+    const l=L[p++],t=l.t,w=word(l),line=l.n,rest=t.slice(1);
+    const need=()=>{if(!rest.length)throw new TErr('Buýrugyň dowamy ýok',line);return whole(rest,line)};
+    const args=(count,usage)=>{const a=argList(rest,line);if(a.length!==count)throw new TErr('Şeýle ýaz: '+usage,line);return a};
+    if(t[0].k!=='id')throw new TErr('Setir buýruk bilen başlamaly',line);
+    if(t[1]&&t[1].k==='op'&&(t[1].v==='='||t[1].v==='[')){
+      const eq=t.findIndex((x,i)=>{if(i<1||x.v!=='='||x.k!=='op')return false;let d=0;for(let j=1;j<i;j++){if(t[j].v==='['&&t[j].k==='op')d++;if(t[j].v===']'&&t[j].k==='op')d--}return d===0});
+      if(eq>0){
+        if(RESERVED.has(w))throw new TErr('Bu söz at bolup bilmez: '+t[0].v,line);
+        const target=whole(t.slice(0,eq),line);
+        return{s:'set',line,target,e:whole(t.slice(eq+1),line)};
+      }
+    }
+    if(t[1]&&['<','>','<=','>=','!='].includes(t[1].v))throw new TErr('Deňeşdirmek üçin öňüne "eger" ýaz',line);
+    if((w==='san'||w==='jogap')&&rest.length)return{s:'set',line,target:{id:w},e:{special:w,a:need()}};
+    switch(w){
+      case'boldy':throw new TErr('Bu "boldy" artyk',line);
+      case'bolmasa':throw new TErr('"bolmasa" diňe "eger"-iň içinde bolýar',line);
+      case'yaz':return{s:'print',line,e:need()};
+      case'surat':return{s:'image',line,e:need()};
+      case'arkafon':
+        if(rest.length===1&&COLORS[rest[0].n])return{s:'bg',line,e:{v:rest[0].n}};
+        return{s:'bg',line,e:need()};
+      case'arassala':return{s:'clear',line};
+      case'garas':return{s:'wait',line,e:need()};
+      case'sakla':{const a=args(2,'sakla "at", baha');return{s:'save',line,a}}
+      case'unut':return{s:'forget',line,e:need()};
+      case'one':case'yza':case'saga':case'cepe':return{s:'draw',line,c:w,e:need()};
+      case'dur':return{s:'break',line};
+      case'gec':return{s:'continue',line};
+      case'gaytar':return{s:'return',line,e:rest.length?need():{v:''}};
+      case'eger':return ifNode(l,rest);
+      case'zemin':case'gahryman':case'tenne':return{s:'game',line,c:w,args:argList(rest,line),body:null};
+      case'maksat':{const a=argList(rest,line);return{s:'game',line,c:w,args:a,body:block(l)}}
+      case'duwme':{const e=need();return{s:'button',line,e,body:block(l)}}
+      case'gornus':{
+        if(rest.length)throw new TErr('"görnüş" ýeke özi ýazylmaly',line);
+        const props=[];
+        while(p<end&&!closes(L[p],'gornus'))props.push(style(L[p++]));
+        if(p>=end)throw new TErr('"görnüş/" ýok',line);
+        p++;return{s:'style',line,props};
+      }
+      case'gaytala':{
+        let r=rest,mode='forever',e=null;
+        const tail=r.length?r[r.length-1].n:'';
+        if(tail==='bolsa'){mode='while';e=whole(r.slice(0,-1),line)}
+        else if(r.length){mode='times';if(tail==='gezek')r=r.slice(0,-1);e=whole(r,line)}
+        return{s:'loop',line,mode,e,body:block(l)};
+      }
+      case'her':{
+        let r=rest.slice(1);
+        if(r.length&&r[r.length-1].n==='icinde')r=r.slice(0,-1);
+        if(!rest.length||rest[0].k!=='id'||!r.length)throw new TErr('Şeýle ýaz: her at atlar içinde',line);
+        return{s:'each',line,id:rest[0].n,e:whole(r,line),body:block(l)};
+      }
+      case'is':{
+        if(!rest.length||rest[0].k!=='id'||RESERVED.has(rest[0].n))throw new TErr('Işiň ady gerek',line);
+        if(funcs[rest[0].n])throw new TErr('Bu iş eýýäm bar: '+rest[0].v,line);
+        const f={args:rest.slice(1).filter(x=>x.k==='id').map(x=>x.n),body:null};
+        funcs[rest[0].n]=f;f.body=block(l);
+        return{s:'nop',line};
+      }
+    }
+    return{s:'call',line,e:{call:w,name:t[0].v,args:argList(rest,line)}};
+  }
+  const body=[];
+  while(p<end)body.push(stmt());
+  return{title,body,funcs};
+}
+
+const show=v=>v===true?'dogry':v===false?'ýalan':typeof v==='number'?String(+v.toFixed(10)):Array.isArray(v)?'['+v.map(show).join(', ')+']':String(v);
+const toValue=r=>{r=String(r).trim();return/^-?\d+([.,]\d+)?$/.test(r)?+r.replace(',','.'):r};
+const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)?a.length===b.length&&a.every((x,i)=>same(x,b[i])):
+  // 30 bilen "30" deň hasaplanýar
+  typeof a==='number'&&typeof b==='string'?a===toValue(b):typeof a==='string'&&typeof b==='number'?toValue(a)===b:a===b;
+function random(r,line){
+  const m=String(r).match(/^\s*(-?\d+)\s*-\s*(-?\d+)\s*$/);
+  if(!m)throw new TErr('Şeýle ýazmaly: san "1-100"',line);
+  const a=Math.min(+m[1],+m[2]),b=Math.max(+m[1],+m[2]);
+  return a+Math.floor(Math.random()*(b-a+1));
+}
+// taýýar gurallar: [argument sany, funksiýa]
+const TOOLS=(()=>{
+  const bad=(m,l)=>{throw new TErr(m,l)};
+  const N=(v,l)=>typeof v==='number'?v:bad('San gerek: '+show(v),l);
+  const A=(v,l)=>Array.isArray(v)?v:bad('Sanaw gerek: '+show(v),l);
+  const S=(v,l)=>Array.isArray(v)?v:typeof v==='string'||typeof v==='number'?String(v):bad('Tekst ýa-da sanaw gerek',l);
+  const nums=(a,l)=>{const x=a.length===1&&Array.isArray(a[0])?a[0]:a;if(!x.length)bad('Sanaw boş',l);return x.map(v=>N(v,l))};
+  const room=(n,l)=>{if(n>10000)bad('Sanaw gaty uly',l)};
+  return{
+    gos:[2,([a,v],l)=>{A(a,l).push(v);room(a.length,l);return a}],
+    ayyr:[2,([a,i],l)=>{A(a,l);if(!Number.isInteger(i)||i<1||i>a.length)bad('Sanawda beýle orun ýok: '+show(i),l);return a.splice(i-1,1)[0]}],
+    uzynlyk:[1,([a],l)=>S(a,l).length],
+    bar:[2,([a,v],l)=>Array.isArray(a)?a.some(x=>same(x,v)):String(S(a,l)).includes(show(v))],
+    tap:[2,([a,v],l)=>(Array.isArray(a)?a.findIndex(x=>same(x,v)):String(S(a,l)).indexOf(show(v)))+1],
+    aralyk:[2,([a,b],l)=>{N(a,l);N(b,l);room(Math.abs(b-a),l);const s=a<=b?1:-1,r=[];for(let x=a;s>0?x<=b:x>=b;x+=s)r.push(x);return r}],
+    tertiple:[1,([a],l)=>[...A(a,l)].sort((x,y)=>typeof x==='number'&&typeof y==='number'?x-y:show(x).localeCompare(show(y),'tk'))],
+    garysdyr:[1,([a],l)=>{const r=[...A(a,l)];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}],
+    sayla:[1,([a],l)=>{S(a,l);const x=Array.isArray(a)?a:String(a);if(!x.length)bad('Sanaw boş',l);return x[Math.floor(Math.random()*x.length)]}],
+    jemi:[1,([a],l)=>A(a,l).reduce((s,v)=>s+N(v,l),0)],
+    ulusy:[-1,(a,l)=>Math.max(...nums(a,l))],
+    kicisi:[-1,(a,l)=>Math.min(...nums(a,l))],
+    tegelekle:[1,([x],l)=>Math.round(N(x,l))],
+    bitin:[1,([x],l)=>Math.trunc(N(x,l))],
+    modul:[1,([x],l)=>Math.abs(N(x,l))],
+    kok:[1,([x],l)=>N(x,l)<0?bad('Otrisatel sanyň köki ýok',l):Math.sqrt(x)],
+    ulalt:[1,([x])=>show(x).toLocaleUpperCase('tk')],
+    kicelt:[1,([x])=>show(x).toLocaleLowerCase('tk')],
+    bolek:[3,([a,i,n],l)=>{N(i,l);N(n,l);const x=Array.isArray(a)?a:show(a);return x.slice(Math.max(0,i-1),Math.max(0,i-1+n))}],
+    bol:[2,([s,d])=>show(s).split(show(d))],
+    birlesdir:[2,([a,d],l)=>A(a,l).map(show).join(show(d))],
+    calys:[3,([s,a,b])=>show(s).split(show(a)).join(show(b))],
+    sana:[1,([x],l)=>{const v=typeof x==='number'?x:toValue(x);return typeof v==='number'?v:bad('Sana öwrüp bolmaýar: '+show(x),l)}],
+    sanmy:[1,([x])=>typeof x==='number'],
+    yatdan:[2,([k,d],l,io)=>{const v=io.load(show(k));return v===undefined?d:v}],
+  };
+})();
+
+async function run(prog,io){
+  let steps=0,depth=0,slice=Date.now();
+  const globals=new Map();
+  function num(v,line){if(typeof v!=='number')throw new TErr('San gerek: '+show(v),line);return v}
+  function index(a,k,line){
+    if(!Array.isArray(a)&&typeof a!=='string')throw new TErr('[ ] diňe sanawda we tekstde işleýär',line);
+    if(!Number.isInteger(k)||k<1||k>a.length)throw new TErr('Sanawda beýle orun ýok: '+show(k)+' (1-den '+a.length+' çenli)',line);
+    return k-1;
+  }
+  async function pause(ms){
+    const until=Date.now()+ms;
+    do{await new Promise(r=>setTimeout(r,Math.min(50,Math.max(0,until-Date.now()))));if(io.stopped())throw STOP}while(Date.now()<until);
+    slice=Date.now();
+  }
+  async function tick(){
+    if(io.stopped())throw STOP;
+    // uzyn gaýtalamada ekran doňmaz ýaly dynç ber
+    if(++steps%200===0&&Date.now()-slice>12)await pause(0);
+  }
+  async function ask(q){const r=await io.ask(q);if(io.stopped())throw STOP;slice=Date.now();return toValue(r)}
+  async function val(e,env,line){
+    if('v'in e)return e.v;
+    if(e.id){
+      if(env.has(e.id))return env.get(e.id);
+      if(globals.has(e.id))return globals.get(e.id);
+      throw new TErr('Näbelli at: '+(e.name||e.id),line);
+    }
+    if(e.list){const r=[];for(const x of e.list)r.push(await val(x,env,line));return r}
+    if(e.at){const a=await val(e.at,env,line),k=await val(e.k,env,line);return a[index(a,k,line)]}
+    if(e.special){const a=await val(e.a,env,line);return e.special==='san'?random(a,line):ask(show(a))}
+    if(e.call){
+      const args=[];for(const x of e.args)args.push(await val(x,env,line));
+      return call(e,args,line);
+    }
+    const a=await val(e.a,env,line);
+    if(e.o==='neg')return -num(a,line);
+    if(e.o==='not')return !a;
+    if(e.o==='ya-da')return !!(a||await val(e.b,env,line));
+    if(e.o==='we')return !!(a&&await val(e.b,env,line));
+    const b=await val(e.b,env,line);
+    switch(e.o){
+      case'=':return same(a,b);
+      case'!=':return !same(a,b);
+      case'+':{
+        if(typeof a==='number'&&typeof b==='number')return a+b;
+        const r=show(a)+show(b);if(r.length>100000)throw new TErr('Tekst gaty uzyn',line);return r;
+      }
+    }
+    if(['<','>','<=','>='].includes(e.o)&&typeof a==='string'&&typeof b==='string'){const c=a.localeCompare(b,'tk');return{'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[e.o]}
+    const cmp=['<','>','<=','>='].includes(e.o),conv=v=>cmp&&typeof v==='string'?toValue(v):v;
+    const x=num(conv(a),line),y=num(conv(b),line);
+    if((e.o==='/'||e.o==='%')&&y===0)throw new TErr('Nola bölüp bolmaýar',line);
+    return{'-':()=>x-y,'*':()=>x*y,'/':()=>x/y,'%':()=>x%y,'<':()=>x<y,'>':()=>x>y,'<=':()=>x<=y,'>=':()=>x>=y}[e.o]();
+  }
+  async function call(e,args,line){
+    const f=Object.hasOwn(prog.funcs,e.call)?prog.funcs[e.call]:null;
+    if(f){
+      if(args.length!==f.args.length)throw new TErr(e.name+': '+f.args.length+' maglumat gerek',line);
+      if(++depth>200)throw new TErr('Iş özüni gaty köp çagyrdy',line);
+      await tick();
+      const r=await exec(f.body,new Map(f.args.map((a,k)=>[a,args[k]])));
+      depth--;
+      if(r&&r.type!=='return')loose(r);
+      return r?r.value:'';
+    }
+    if(Object.hasOwn(TOOLS,e.call)){
+      const[count,fn]=TOOLS[e.call];
+      if(count>=0&&args.length!==count)throw new TErr(e.name+': '+count+' maglumat gerek',line);
+      return fn(args,line,io);
+    }
+    throw new TErr('Näbelli buýruk: '+e.name,line);
+  }
+  function loose(r){throw new TErr(r.type==='return'?'"gaýtar" diňe işiň içinde bolýar':'"dur" we "geç" diňe gaýtalamanyň içinde bolýar',r.line)}
+  async function exec(list,env){
+    const set=(id,v)=>(env.has(id)||!globals.has(id)?env:globals).set(id,v);
+    for(const n of list){
+      await tick();
+      const L=n.line,ev=e=>val(e,env,L);
+      switch(n.s){
+        case'set':{
+          const v=await ev(n.e),t=n.target;
+          if(t.id)set(t.id,v);
+          else if(t.at){const a=await ev(t.at),k=await ev(t.k);if(!Array.isArray(a))throw new TErr('Diňe sanawyň ornuny üýtgedip bolýar',L);a[index(a,k,L)]=v}
+          else throw new TErr('"=" belgisiniň çepinde at bolmaly',L);
+          break;
+        }
+        case'print':io.print(show(await ev(n.e)));if(++steps%50===0)await pause(0);break;
+        case'wait':{const s=num(await ev(n.e),L);await pause(Math.max(0,s)*1000);break}
+        case'save':{const k=show(await ev(n.a[0]));io.save(k,await ev(n.a[1]));break}
+        case'forget':io.save(show(await ev(n.e)),undefined);break;
+        case'draw':await io.draw(n.c,num(await ev(n.e),L));break;
+        case'image':await io.image(show(await ev(n.e)),L);break;
+        case'bg':io.background(show(await ev(n.e)),L);break;
+        case'clear':io.clear();break;
+        case'style':io.style(Object.assign({},...n.props));break;
+        case'button':{
+          const scope=new Map(env===globals?[]:env);
+          io.button(show(await ev(n.e)),async()=>{const r=await exec(n.body,env===globals?globals:scope);if(r&&r.type!=='return')loose(r)});break;
+        }
+        case'game':{
+          const v=[];for(const a of n.args)v.push(await ev(a));
+          let img=null;
+          if(n.c==='gahryman'){if(typeof v[0]==='string')img=v.shift()}else if(typeof v[v.length-1]==='string')img=v.pop();
+          const count={zemin:3,gahryman:2,tenne:2,maksat:2}[n.c];
+          if(v.length!==count)throw new TErr({zemin:'Şeýle ýaz: zemin x, beýiklik, in',gahryman:'Şeýle ýaz: gahryman "surat", x, beýiklik',tenne:'Şeýle ýaz: teňňe x, beýiklik',maksat:'Şeýle ýaz: maksat x, beýiklik'}[n.c],L);
+          v.forEach(x=>num(x,L));
+          await io.game(n.c,v,img,n.body&&(async()=>{const r=await exec(n.body,env);if(r&&r.type!=='return')loose(r)}),L);break;
+        }
+        case'break':return{type:'break',line:L};
+        case'continue':return{type:'continue',line:L};
+        case'return':return{type:'return',value:await ev(n.e),line:L};
+        case'if':{const r=await exec(await ev(n.c)?n.a:n.b,env);if(r)return r;break}
+        case'loop':{
+          let k=0;const max=n.mode==='times'?num(await ev(n.e),L):Infinity;
+          while(k++<max&&(n.mode!=='while'||await ev(n.e))){
+            await tick();
+            const r=await exec(n.body,env);
+            if(r){if(r.type==='break')break;if(r.type==='return')return r}
+          }
+          break;
+        }
+        case'each':{
+          const a=await ev(n.e);
+          if(!Array.isArray(a)&&typeof a!=='string')throw new TErr('"her" üçin sanaw ýa-da tekst gerek',L);
+          for(const x of [...a]){
+            await tick();set(n.id,x);
+            const r=await exec(n.body,env);
+            if(r){if(r.type==='break')break;if(r.type==='return')return r}
+          }
+          break;
+        }
+        case'call':await ev(n.e);break;
+      }
+    }
+  }
+  const r=await exec(prog.body,globals);
+  if(r)loose(r);
+}
+
+const KEY=new Set('baslangyc sony her icinde gaytar gec garas sakla unut zemin gahryman tenne maksat gornus surat arkafon arassala duwme renk fon ululyk galynlyk yerlesis bosluk icbosluk burc boy in bas at yaz jogap san eger bolmasa gaytala gezek bolsa boldy dur is we dal dogry yalan'.split(' '));
+const DRAW=new Set(['one','yza','saga','cepe']);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function paint(){
+  hl.innerHTML=code.value.replace(/((?:#|\/\/|<--).*)|("[^"\n]*"?|“[^”\n]*”?)|(ýa-da|[\p{L}_][\p{L}\p{N}_]*)|(\d+(?:\.\d+)?)|([&<])/giu,(m,c,s,w,n,x)=>{
+    if(x)return esc(x);
+    const cls=c?'c':s?'s':n?'n':KEY.has(norm(w))||norm(w)==='ya-da'?'k':DRAW.has(norm(w))?'d':'';
+    return cls?'<span class="'+cls+'">'+esc(m)+'</span>':m;
+  })+'\n';
+  nums.innerHTML=code.value.split('\n').map((_,i)=>i+1===bad?'<div class="bad">'+(i+1)+'</div>':'<div>'+(i+1)+'</div>').join('');
+  sync();
+}
+function sync(){hl.scrollTop=nums.scrollTop=code.scrollTop;hl.scrollLeft=code.scrollLeft}
+function insert(s){code.focus();if(!document.execCommand('insertText',false,s)){code.setRangeText(s,code.selectionStart,code.selectionEnd,'end');changed()}}
+['⇥','"','ýaz ','jogap ','san ','eger ','bolmasa','gaýtala ','boldy','her ','içinde','gaýtar ','dur','[',']','(',')',',','garaş ','düwme ','görnüş','görnüş/','surat ','arkafon ','zemin ','gahryman ','teňňe ','maksat ','öňe ','saga ','çepe ','=','<','>','+','ý','ň','ş','ö','ü','ä','ç','ž'].forEach(k=>{
+  const b=document.createElement('button');b.textContent=k==='⇥'?'Tab':k.trim();b.type='button';
+  b.onpointerdown=e=>e.preventDefault();
+  b.onclick=()=>insert(k==='⇥'?'    ':k);
+  $('keys').appendChild(b);
+});
+code.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  e.preventDefault();
+  const line=code.value.slice(0,code.selectionStart).split('\n').pop();
+  let ind=line.match(/^\s*/)[0];
+  if(/^(eger|bolmasa|gaytala|her|is|duwme|maksat|gornus|bas)(\s|$)/.test(norm(line.trim())))ind+='    ';
+  insert('\n'+ind);
+});
+
+function changed(){paint();try{localStorage.setItem('tpd-synag-kod',code.value)}catch(e){}}
+code.oninput=changed;code.onscroll=sync;
+function run(){
+  const bytes=new TextEncoder().encode(code.value);
+  const p={id:'synag',main:'synag.tpd',code:btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')),assets:{}};
+  try{localStorage.setItem('tpd-test',JSON.stringify(p))}catch(e){alert('Brauzer ýady ýapyk. Gizlin rejeden çykyp synanyşyň.');return}
+  code.blur();
+  const f=document.createElement('iframe');f.title='Netije';f.src='player.html?test=1&t='+Date.now();
+  $('screen').replaceChildren(f);$('run-view').classList.add('on');
+}
+function close(){$('run-view').classList.remove('on');$('screen').replaceChildren()}
+$('run').onclick=()=>{try{history.pushState('run','')}catch(e){}run()};
+$('again').onclick=run;
+$('close').onclick=()=>{if(history.state==='run')history.back();else close()};
+window.onpopstate=close;
+let saved=null;try{saved=localStorage.getItem('tpd-synag-kod')}catch(e){}
+code.value=saved!==null?saved:'başlangyç\n    at = jogap "Adyň näme? "\n    ýaz "Salam, " + at\nsoňy\n';
+paint();
+</script></body></html>

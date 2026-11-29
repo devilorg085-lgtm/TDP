@@ -17,14 +17,12 @@
 <main class="view on" id="home">
   <div id="hero"><img src="hero.jpg" alt="TPD iki telefonda"></div>
   <div class="title"><h1>TPD</h1><p>Türkmençe Programmirleme Dili</p><p>Türkmenistanda ilkinji we ýeke-täk</p></div>
-  <div class="cta"><a href="#yukle">Ýüklemek</a><a href="#test">Test etmek</a></div>
-  <!-- Täze surat goşmak üçin bir setir goş -->
+  <div class="cta"><a href="#yukle">Ýüklemek</a><a href="test.html">Test etmek</a></div>
+  <!-- 3 slaýd: slayd1, slayd2, slayd3 atly suratlary ýükle (.jpg, .png ýa-da .webp) -->
   <div id="shots">
-    <!-- ilki üç surat bilelikde bir uly surat -->
-    <div class="strip">
-      <button><img src="slide1.jpg" alt="Sada, çalt, durnukly"></button><button><img src="slide2.jpg" alt="Redaktorda kod we oýun"></button><button><img src="slide3.jpg" alt="Isle oýun, isle programma"></button>
-    </div>
-    <div class="strip"><button><img src="slide4.jpg" alt="Hemişe, her ýerde"></button></div>
+    <button class="slide"><img src="slayd1.jpg" alt="Sada, çalt, durnukly"></button>
+    <button class="slide"><img src="slayd2.jpg" alt="Hemişe, her ýerde"></button>
+    <button class="slide"><img src="slayd3.jpg" alt="Öz taslamaňy paýlaş"></button>
   </div>
   <div id="faq">
 <div class="item"><button class="q" aria-expanded="false" aria-controls="a0">TPD näme?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a0">TPD buýruklary türkmen dilinde ýazylýan programmirleme dili. Kody telefonda, brauzeriň içinde ýazyp, şol bada işledip bilersiňiz.</div></div>
@@ -34,7 +32,7 @@
   </div>
 </main>
 
-<section class="view" id="yukle" aria-label="Ýüklemek"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Ýüklemek</h2></div><div class="body"><div class="row"><span><b>Android programmasy (APK)</b><small>Taýýarlanýar</small></span></div></div></section>
+<section class="view" id="yukle" aria-label="Ýüklemek"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Ýüklemek</h2></div><div class="body"><a class="big" href="TPD-Editor.apk" download>TPD Editor ýükle (APK)</a></div></section>
 <section class="view" id="test" aria-label="Test etmek"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Test etmek</h2></div><div class="body"><p>Synag bölümi taýýarlanýar.</p></div></section>
 <section class="view" id="taslamalar" aria-label="Taslamalar"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Taslamalar</h2></div><div class="body"><a class="big" href="#iber">Öz taslamaňy iber</a><div id="plist"></div></div></section>
 <section class="view" id="taslama" aria-label="Taslama"><div class="top"><a href="#taslamalar" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Taslama</h2></div><div class="body"><div id="pbody"></div></div></section>
@@ -49,13 +47,13 @@
 <section class="view" id="sapak6" aria-label="Öz işleriň"><div class="top"><a href="#okuw" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Öz işleriň</h2></div><div class="body"><p>Bu sapak taýýarlanýar.</p><p>Temalar: iş, gaýtar</p></div></section>
 <section class="view" id="sapak7" aria-label="Sahypa we oýun"><div class="top"><a href="#okuw" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Sahypa we oýun</h2></div><div class="body"><p>Bu sapak taýýarlanýar.</p><p>Temalar: görnüş, düwme, zemin</p></div></section>
 <section class="view" id="barada" aria-label="TPD barada"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>TPD barada</h2></div><div class="body"><div><h3>TPD näme?</h3><p>TPD buýruklary türkmen dilinde ýazylýan programmirleme dili. Kody telefonda, brauzeriň içinde ýazyp, şol bada işledip bilersiňiz.</p></div><div><h3>TPD bilen näme edip bolar?</h3><p>Hasap we synag programmalary, sanawlar, düwmeli sahypalar, suratlar we ýönekeý oýunlar ýasap bolýar. Utuklary ýatda saklap hem bolýar.</p></div><div><h3>TPD-niň maksady näme?</h3><p>Programmirlemäni öz dilimizde, aňsat we gyzykly öwretmek.</p></div><div><h3>Näme üçin TPD?</h3><p>Iňlis dilini bilmek hökman däl. Buýruklar gysga we düşnükli, kompýuter hem gerek däl.</p></div></div></section>
-<section class="view" id="aragatnasyk" aria-label="Aragatnaşyk"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Aragatnaşyk</h2></div><div class="body"><p>Aragatnaşyk salgylary şu ýerde bolar.</p><div class="row"><span><b>Telefon, e-poçta ýa-da Telegram</b><small>Entek goşulmady</small></span></div><a class="big grey" href="#seslenme">Seslenme ýaz</a></div></section>
+<section class="view" id="aragatnasyk" aria-label="Aragatnaşyk"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Aragatnaşyk</h2></div><div class="body"><p>Sorag we teklipler üçin bize ýazyň.</p><a class="row" href="mailto:creatorpegi@gmail.com"><span><b>E-poçta</b><small>creatorpegi@gmail.com</small></span></a><a class="big grey" href="#seslenme">Seslenme ýaz</a></div></section>
 <section class="view" id="seslenme" aria-label="Seslenme"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Seslenme</h2></div><div class="body"><p>Ýalňyşlyk tapdyňyzmy ýa-da teklibiňiz barmy? Ýazyň.</p><form name="seslenme" method="POST" data-netlify="true" netlify-honeypot="bot" class="send"><input type="hidden" name="form-name" value="seslenme"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><label>Adyňyz<input name="at" maxlength="60"></label><label>Hatyňyz<textarea name="hat" required maxlength="2000"></textarea></label><button class="big" type="submit">Ibermek</button><p class="state" role="status"></p></form></div></section>
 
 <div id="veil"></div>
 <nav id="drawer" aria-label="Menýu">
 <button id="closem" aria-label="Ýap"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<a href="#">Baş sahypa</a><a href="#taslamalar">Taslamalar</a><a href="#okuw">Okuw</a><a href="#yukle">Ýüklemek</a><a href="#barada">TPD barada</a><a href="#aragatnasyk">Aragatnaşyk</a><a href="#seslenme">Seslenme</a>
+<a href="#">Baş sahypa</a><a href="#taslamalar">Taslamalar</a><a href="sapaklar.html">Okuw</a><a href="#yukle">Ýüklemek</a><a href="#barada">TPD barada</a><a href="#aragatnasyk">Aragatnaşyk</a><a href="#seslenme">Seslenme</a>
 </nav>
 <div id="play"><div class="ph"><button id="pclose" aria-label="Ýap"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><b id="pname"></b><button id="pagain" aria-label="Täzeden"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8M20 3v5h-5"/></svg></button></div><div id="pframe"></div></div>
 <div id="full"><img alt=""></div>

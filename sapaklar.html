@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07060b"><title>TPD sapaklary</title><style>@font-face{font-family:TSerif;src:url(serif-latin-400.woff2);font-display:swap}
+@font-face{font-family:TSerif;src:url(serif-latin-ext-400.woff2);font-display:swap;unicode-range:U+0100-02AF}
+@font-face{font-family:TSerif;font-weight:700;src:url(serif-latin-700.woff2);font-display:swap}
+@font-face{font-family:TSerif;font-weight:700;src:url(serif-latin-ext-700.woff2);font-display:swap;unicode-range:U+0100-02AF}
+@font-face{font-family:TSans;src:url(sans-latin-400.woff2);font-display:swap}
+@font-face{font-family:TSans;src:url(sans-latin-ext-400.woff2);font-display:swap;unicode-range:U+0100-02AF}
+@font-face{font-family:TSans;font-weight:700;src:url(sans-latin-700.woff2);font-display:swap}
+@font-face{font-family:TSans;font-weight:700;src:url(sans-latin-ext-700.woff2);font-display:swap;unicode-range:U+0100-02AF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#07060b;color:#e9e6f2;font:16px/1.65 TSans,system-ui,sans-serif;overflow-wrap:break-word}
+header{position:sticky;top:0;background:#07060b;border-bottom:1px solid #2f2942;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;z-index:2}
+a{color:#b79cff;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+main{max-width:700px;margin:auto;padding:0 16px 60px}
+h1,h2,h3{font-family:TSerif,serif;line-height:1.25;color:#fff}
+h1{font-size:34px;margin:28px 0 8px}h2{font-size:27px;margin:2px 0 14px}h3{font-size:19px;margin:26px 0 8px;color:#b79cff}
+p{margin:10px 0}
+ol{list-style:none;padding:0;margin:20px 0;counter-reset:s}
+ol li a{counter-increment:s;display:grid;grid-template-columns:34px 1fr;background:#15121e;border:1px solid #2f2942;border-radius:12px;padding:12px 14px;margin-bottom:8px;color:#fff}
+ol li a::before{content:counter(s);grid-row:span 2;color:#8b5cf6;font:700 20px TSerif,serif;align-self:center}
+small{color:#a49fb8}
+section{border-top:1px solid #2f2942;padding-top:28px;margin-top:40px;scroll-margin-top:60px}
+.num{color:#a49fb8;font-size:14px;margin:0}
+code{font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#d9ccff}
+.code{position:relative;background:#15121e;border:1px solid #2f2942;border-radius:12px;margin:12px 0}
+.code pre{padding:44px 14px 14px;overflow-x:auto}
+.code button{position:absolute;right:8px;top:8px;background:#6d28d9;color:#fff;border:0;border-radius:8px;padding:5px 12px;font:13px TSans,sans-serif;cursor:pointer}
+.res{border-left:3px solid #8b5cf6;padding:2px 0 2px 12px;margin:-2px 0 16px}
+.res span{font-size:13px;color:#a49fb8}.res pre{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap}
+dl{margin:12px 0}dl div{border-bottom:1px solid #2f2942;padding:9px 0}dd{color:#cfcade}
+.warn,.task{border:1px solid #2f2942;border-radius:12px;padding:14px;margin:18px 0}
+.warn ul{padding-left:18px;margin-top:6px}.warn li{margin:4px 0}
+.task{background:#1b1430;border-color:#6d28d9}
+summary{cursor:pointer;color:#b79cff}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head>
+<body id="top"><header><a href="index.html">Baş sahypa</a><a href="#top">Sapaklar</a></header><main>
+<h1>TPD sapaklary</h1><p>Türkmen dilinde programmirlemegi noldan öwreniň. Sapaklary tertip bilen geçiň: her kody göçürip, <b>TPD Editor</b> programmasynda işlediň, soň üýtgedip görüň. Iň soňunda ýumşy özüňiz çözüň.</p>
+<ol><li><a href="#sapak1"><b>Ilkinji programma</b><small>başlangyç, ýaz, soňy</small></a></li><li><a href="#sapak2"><b>Soramak we ýatda saklamak</b><small>jogap, üýtgeýjiler, hasap</small></a></li><li><a href="#sapak3"><b>Karar bermek</b><small>eger, bolmasa, boldy</small></a></li><li><a href="#sapak4"><b>Gaýtalamak</b><small>gaýtala, her, dur, geç</small></a></li><li><a href="#sapak5"><b>Sanawlar</b><small>sanaw, goş, aýyr, uzynlyk</small></a></li><li><a href="#sapak6"><b>Öz işleriň</b><small>iş, gaýtar, tekst gurallary</small></a></li><li><a href="#sapak7"><b>Sahypa we oýun</b><small>görnüş, düwme, surat, zemin</small></a></li><li><a href="#sapak8"><b>Jemleýji taslama</b><small>bilim bäsleşigi</small></a></li></ol><section id="sapak1"><p class="num">1-nji sapak</p><h2>Ilkinji programma</h2><p>Programma kompýutere ýa-da telefona berilýän buýruklaryň yzygiderligidir. TPD buýruklary <b>ýokardan aşak, birin-birin</b> ýerine ýetirýär.</p><h3>Programmanyň gurluşy</h3><p>Her programma <code>başlangyç</code> bilen başlaýar we <code>soňy</code> bilen gutarýar. Buýruklar şu ikisiniň arasynda ýazylýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaz &quot;Salam, dünýä!&quot;
+ýaz &quot;Men TPD öwrenýärin.&quot;
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Salam, dünýä!
+Men TPD öwrenýärin.</pre></div><h3>ýaz buýrugy</h3><p><code>ýaz</code> ekrana maglumat çykarýar. Teksti goşa dyrnagyň <code>" "</code> içine ýazmaly. Sanlar dyrnaksyz ýazylýar we kompýuter olary hasaplaýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaz &quot;2 + 3&quot;
+ýaz 2 + 3
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>2 + 3
+5</pre></div><h3>Teswir</h3><p><code>#</code> belgisinden soňky ýazgy işledilmeýär. Ol özüňiz üçin düşündiriş.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+# bu setir işlemeýär
+ýaz &quot;Bu setir işleýär&quot;
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Bu setir işleýär</pre></div><div class="warn"><b>Üns beriň</b><ul><li>Her setirde diňe bir buýruk bolmaly.</li><li>Açylan dyrnak ýapylmaly.</li><li><code>ý ň ş</code> ýerine <code>y n s</code> ýazsaňyz hem bolýar.</li></ul></div><div class="task"><b>Ýumuş</b><p>Adyňyzy, ýaşyňyzy we halaýan zadyňyzy üç setirde ekrana çykaryň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaz &quot;Meniň adym Aman&quot;
+ýaz &quot;Men 15 ýaşymda&quot;
+ýaz &quot;Men kitap okamagy halaýaryn&quot;
+soňy</code></pre></div></details></div><nav class="pn"><span></span><a href="#sapak2">Indiki sapak</a></nav></section><section id="sapak2"><p class="num">2-nji sapak</p><h2>Soramak we ýatda saklamak</h2><h3>Üýtgeýji näme?</h3><p>Üýtgeýji — içinde maglumat saklanýan atly guty. <code>=</code> belgisi sagdaky bahany çepdäki ada salýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+at = &quot;Jeren&quot;
+ýaş = 14
+ýaz at
+ýaz ýaş + 1
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Jeren
+15</pre></div><p>Bahany soň üýtgedip bolýar:</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+bal = 10
+bal = bal + 5
+ýaz bal
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>15</pre></div><h3>Ulanyjydan soramak</h3><p><code>jogap</code> sorag berýär we ýazylan jogaby garaşyp alýar. Jogap san bolsa, TPD ony san hasaplaýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+at = jogap &quot;Adyň näme? &quot;
+ýaz &quot;Salam, &quot; + at
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Adyň näme? Aman
+Salam, Aman</pre></div><h3>Hasap amallary</h3><dl><div><dt><code>+</code></dt><dd>goşmak (tekstleri birikdirýär)</dd></div><div><dt><code>-</code></dt><dd>aýyrmak</dd></div><div><dt><code>*</code></dt><dd>köpeltmek</dd></div><div><dt><code>/</code></dt><dd>bölmek</dd></div><div><dt><code>%</code></dt><dd>bölenden galan galyndy</dd></div><div><dt><code>( )</code></dt><dd>ilki ýaý içindäki hasaplanýar</dd></div></dl><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaz (2 + 3) * 4
+ýaz 17 % 5
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>20
+2</pre></div><h3>Tötän san</h3><p><code>san "1-100"</code> 1 bilen 100 aralygynda tötän san saýlap, ony <code>san</code> adynda saklaýar. Başga ada hem salyp bolýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+kub = san &quot;1-6&quot;
+ýaz &quot;Düşen san: &quot; + kub
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Düşen san: 4</pre></div><div class="warn"><b>Üns beriň</b><ul><li>Üýtgeýjiniň ady bir söz bolmaly: <code>meniň_adym</code> bolýar, <code>meniň adym</code> bolmaýar.</li><li><code>eger</code>, <code>ýaz</code>, <code>boldy</code> ýaly buýruk sözleri at bolup bilmeýär.</li></ul></div><div class="task"><b>Ýumuş</b><p>Iki san soraň we olaryň jemini hem-de köpeltmek hasylyny ýazyň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+a = jogap &quot;Birinji san: &quot;
+b = jogap &quot;Ikinji san: &quot;
+ýaz &quot;Jemi: &quot; + (a + b)
+ýaz &quot;Köpeltmek hasyly: &quot; + a * b
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak1">Öňki sapak</a><a href="#sapak3">Indiki sapak</a></nav></section><section id="sapak3"><p class="num">3-nji sapak</p><h2>Karar bermek</h2><p>Programma şerte görä dürli iş edip bilýär. Şert dogry bolsa, <code>eger</code>-iň aşagyndaky buýruklar işleýär. Blok hökman <code>boldy</code> bilen gutarýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaş = jogap &quot;Ýaşyň näçe? &quot;
+eger ýaş &lt; 18
+    ýaz &quot;Sen entek ýaş&quot;
+bolmasa
+    ýaz &quot;Sen uly adam&quot;
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Ýaşyň näçe? 15
+Sen entek ýaş</pre></div><h3>Deňeşdirmek</h3><dl><div><dt><code>=</code></dt><dd>deň</dd></div><div><dt><code>!=</code></dt><dd>deň däl</dd></div><div><dt><code>&lt;</code></dt><dd>kiçi</dd></div><div><dt><code>&gt;</code></dt><dd>uly</dd></div><div><dt><code>&lt;=</code></dt><dd>kiçi ýa-da deň</dd></div><div><dt><code>&gt;=</code></dt><dd>uly ýa-da deň</dd></div></dl><h3>Birnäçe şert</h3><p><code>bolmasa eger</code> bilen yzly-yzyna birnäçe şert barlanýar. Bütin zynjyra <b>bir sany</b> <code>boldy</code> ýeterlik.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+bal = 75
+eger bal &gt;= 90
+    ýaz &quot;Örän gowy&quot;
+bolmasa eger bal &gt;= 60
+    ýaz &quot;Gowy&quot;
+bolmasa
+    ýaz &quot;Ýene synanyş&quot;
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Gowy</pre></div><h3>we, ýa-da, däl</h3><p><code>we</code> — iki şert hem dogry bolmaly. <code>ýa-da</code> — iň bolmanda biri dogry bolmaly. <code>däl</code> — şerti tersine öwürýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ýaş = 15
+eger ýaş &gt;= 7 we ýaş &lt;= 17
+    ýaz &quot;Mekdep ýaşynda&quot;
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Mekdep ýaşynda</pre></div><h3>Tekst jogaplary</h3><p>Tekstde uly we kiçi harp tapawutlanýar. Jogaby <code>kiçelt</code> bilen kiçi harpa öwürseňiz, ikisi hem kabul edilýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+j = jogap &quot;Paýtagtymyz? &quot;
+eger kiçelt(j) = &quot;aşgabat&quot;
+    ýaz &quot;Dogry!&quot;
+bolmasa
+    ýaz &quot;Nädogry&quot;
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Paýtagtymyz? Aşgabat
+Dogry!</pre></div><div class="warn"><b>Üns beriň</b><ul><li>Deňeşdirmegiň öňünde hökman <code>eger</code> bolmaly.</li><li><code>boldy</code> ýazmagy ýatdan çykarmaň.</li><li>Setirleri içerik (boşluk) bilen ýazmak okamagy ýeňilleşdirýär.</li></ul></div><div class="task"><b>Ýumuş</b><p>San soraň. San jübüt bolsa "Jübüt", bolmasa "Täk" diýip ýazyň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+n = jogap &quot;San ýaz: &quot;
+eger n % 2 = 0
+    ýaz &quot;Jübüt&quot;
+bolmasa
+    ýaz &quot;Täk&quot;
+boldy
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak2">Öňki sapak</a><a href="#sapak4">Indiki sapak</a></nav></section><section id="sapak4"><p class="num">4-nji sapak</p><h2>Gaýtalamak</h2><p>Bir işi köp gezek ýazmagyň ýerine gaýtalama ulanylýar. Her gaýtalama <code>boldy</code> bilen gutarýar.</p><h3>Belli sanda gaýtalamak</h3><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+gaýtala 3 gezek
+    ýaz &quot;Salam!&quot;
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Salam!
+Salam!
+Salam!</pre></div><h3>Şert dogry wagty gaýtalamak</h3><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+i = 1
+gaýtala i &lt;= 5 bolsa
+    ýaz i
+    i = i + 1
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>1
+2
+3
+4
+5</pre></div><h3>Tükeniksiz gaýtalamak we dur</h3><p>Diňe <code>gaýtala</code> ýazylsa, ol <code>dur</code> buýrugyna çenli dowam edýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+san &quot;1-20&quot;
+gaýtala
+    j = jogap &quot;Sany tap (1-20): &quot;
+    eger j = san
+        ýaz &quot;Tapdyň!&quot;
+        dur
+    bolmasa eger j &lt; san
+        ýaz &quot;Ulurak aýt&quot;
+    bolmasa
+        ýaz &quot;Kiçiräk aýt&quot;
+    boldy
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Sany tap (1-20): 10
+Ulurak aýt
+Sany tap (1-20): 14
+Tapdyň!</pre></div><h3>her we aralyk</h3><p><code>aralyk(1, 5)</code> 1-den 5-e çenli sanlary berýär. <code>her</code> olary birin-birin alýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+her n aralyk(1, 5) içinde
+    ýaz &quot;5 x &quot; + n + &quot; = &quot; + 5 * n
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+5 x 4 = 20
+5 x 5 = 25</pre></div><h3>geç we garaş</h3><p><code>geç</code> şu aýlawy taşlap, indikisine geçýär. <code>garaş 1</code> bir sekunt garaşýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+her n aralyk(1, 5) içinde
+    eger n = 3
+        geç
+    boldy
+    ýaz n
+    garaş 0.5
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>1
+2
+4
+5</pre></div><div class="warn"><b>Üns beriň</b><ul><li>Şertli gaýtalamada bahany üýtgetmegi unutsaňyz, ol hiç haçan gutarmaz. Ýapmak düwmesi bilen saklaň.</li><li><code>eger</code> we <code>gaýtala</code> üçin aýry-aýry <code>boldy</code> gerek.</li></ul></div><div class="task"><b>Ýumuş</b><p>1-den 100-e çenli sanlaryň jemini tapyň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+jem = 0
+her n aralyk(1, 100) içinde
+    jem = jem + n
+boldy
+ýaz jem
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak3">Öňki sapak</a><a href="#sapak5">Indiki sapak</a></nav></section><section id="sapak5"><p class="num">5-nji sapak</p><h2>Sanawlar</h2><p>Sanaw bir adyň astynda köp maglumat saklaýar. Ol <code>[ ]</code> içinde ýazylýar. TPD-de sanawyň birinji orny <b>1</b>.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+atlar = [&quot;Aman&quot;, &quot;Jeren&quot;, &quot;Merdan&quot;]
+ýaz atlar[1]
+ýaz uzynlyk(atlar)
+ýaz atlar
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Aman
+3
+[Aman, Jeren, Merdan]</pre></div><h3>Goşmak, aýyrmak, üýtgetmek</h3><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+miweler = [&quot;alma&quot;, &quot;armyt&quot;]
+goş miweler, &quot;nar&quot;
+aýyr miweler, 1
+miweler[1] = &quot;üzüm&quot;
+ýaz miweler
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>[üzüm, nar]</pre></div><h3>Sanawy aýlanmak</h3><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+atlar = [&quot;Aman&quot;, &quot;Jeren&quot;]
+her at atlar içinde
+    ýaz &quot;Salam, &quot; + at
+boldy
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Salam, Aman
+Salam, Jeren</pre></div><h3>Peýdaly gurallar</h3><dl><div><dt><code>bar(s, x)</code></dt><dd>sanawda x barmy</dd></div><div><dt><code>tap(s, x)</code></dt><dd>x näçenji orunda (ýok bolsa 0)</dd></div><div><dt><code>jemi(s)</code></dt><dd>sanlaryň jemi</dd></div><div><dt><code>ulusy(s), kiçisi(s)</code></dt><dd>iň uly we iň kiçi san</dd></div><div><dt><code>tertiple(s)</code></dt><dd>tertiplenen sanaw</dd></div><div><dt><code>garyşdyr(s)</code></dt><dd>garyşdyrylan sanaw</dd></div><div><dt><code>saýla(s)</code></dt><dd>tötän bir agza</dd></div></dl><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+ballar = [4, 5, 3]
+ýaz jemi(ballar) / uzynlyk(ballar)
+ýaz ulusy(ballar)
+ýaz tertiple(ballar)
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>4
+5
+[3, 4, 5]</pre></div><div class="warn"><b>Üns beriň</b><ul><li>Sanawda ýok orny soramak ýalňyşlyk berýär.</li><li><code>tertiple</code> we <code>garyşdyr</code> täze sanaw gaýtarýar: <code>s = tertiple(s)</code>.</li></ul></div><div class="task"><b>Ýumuş</b><p>Boş sanaw dörediň. Ulanyjydan 3 gezek harytlaryň adyny soraň, sanawa goşuň we ahyrynda görkeziň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+harytlar = []
+gaýtala 3 gezek
+    h = jogap &quot;Haryt: &quot;
+    goş harytlar, h
+boldy
+ýaz harytlar
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak4">Öňki sapak</a><a href="#sapak6">Indiki sapak</a></nav></section><section id="sapak6"><p class="num">6-njy sapak</p><h2>Öz işleriň</h2><p>Gaýtalanýan buýruklara at dakyp, <b>iş</b> döredip bolýar. Soň şol ady ýazsaňyz, buýruklar işleýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+iş çyzyk
+    ýaz &quot;----------&quot;
+boldy
+
+çyzyk
+ýaz &quot;TPD&quot;
+çyzyk
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>----------
+TPD
+----------</pre></div><h3>Maglumat bermek</h3><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+iş salamla at
+    ýaz &quot;Salam, &quot; + at
+boldy
+
+salamla &quot;Aman&quot;
+salamla &quot;Jeren&quot;
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Salam, Aman
+Salam, Jeren</pre></div><h3>Netije gaýtarmak</h3><p><code>gaýtar</code> işiň netijesini yzyna berýär. Netijäni almak üçin işi ýaý bilen çagyryň.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+iş meýdan(ini, boýy)
+    gaýtar ini * boýy
+boldy
+
+m = meýdan(4, 6)
+ýaz &quot;Meýdany: &quot; + m
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Meýdany: 24</pre></div><h3>Tekst we san gurallary</h3><dl><div><dt><code>uzynlyk(t)</code></dt><dd>harp sany</dd></div><div><dt><code>ulalt(t), kiçelt(t)</code></dt><dd>uly ýa-da kiçi harp</dd></div><div><dt><code>bölek(t, 1, 3)</code></dt><dd>tekstiň bölegi</dd></div><div><dt><code>böl(t, &quot; &quot;)</code></dt><dd>teksti sanawa bölýär</dd></div><div><dt><code>birleşdir(s, &quot;, &quot;)</code></dt><dd>sanawy tekste öwürýär</dd></div><div><dt><code>çalyş(t, &quot;a&quot;, &quot;b&quot;)</code></dt><dd>harpy ýa-da sözi çalşyrýar</dd></div><div><dt><code>tegelekle(x), bitin(x)</code></dt><dd>tegelekleýär ýa-da bitin bölegini alýar</dd></div><div><dt><code>modul(x), kök(x)</code></dt><dd>absolýut baha we kwadrat kök</dd></div><div><dt><code>sana(t), sanmy(x)</code></dt><dd>sana öwürýär; sandygyny barlaýar</dd></div></dl><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+söz = &quot;salam&quot;
+ýaz ulalt(söz)
+ýaz uzynlyk(söz)
+ýaz bölek(söz, 1, 3)
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>SALAM
+5
+sal</pre></div><div class="warn"><b>Üns beriň</b><ul><li>İşiň içinde döredilen täze at diňe şol işde ýaşaýar.</li><li><code>gaýtar</code> işi şol ýerde gutarýar.</li></ul></div><div class="task"><b>Ýumuş</b><p>Iki sanyň ulusyny gaýtarýan <code>uly</code> atly iş ýazyň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+iş uly(a, b)
+    eger a &gt; b
+        gaýtar a
+    boldy
+    gaýtar b
+boldy
+
+ýaz uly(8, 3)
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak5">Öňki sapak</a><a href="#sapak7">Indiki sapak</a></nav></section><section id="sapak7"><p class="num">7-nji sapak</p><h2>Sahypa we oýun</h2><h3>Görnüş bermek</h3><p><code>görnüş ... görnüş/</code> bölegi özünden <b>öňki</b> elementi bezeýär. Öňünde element bolmasa, bütin sahypany bezeýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+arkafon gara
+ýaz &quot;TPD&quot;
+görnüş
+    reňk sary
+    ululyk uly
+    galyňlyk ýogyn
+    ýerleşiş orta
+    boşluk 20 pks
+görnüş/
+soňy</code></pre></div><dl><div><dt><code>reňk, fon</code></dt><dd>ýaşyl, gök, sary, gyzyl, gülgüne, mämiş, gara, ak, çal, goňur, melewşe ýa-da &quot;#rrggbb&quot;</dd></div><div><dt><code>ululyk</code></dt><dd>kiçi, orta, uly ýa-da san</dd></div><div><dt><code>galyňlyk</code></dt><dd>inçe, orta, ýogyn</dd></div><div><dt><code>ýerleşiş</code></dt><dd>çep, orta, sag, ýokary, aşak</dd></div><div><dt><code>boşluk, içboşluk</code></dt><dd>daşky we içki aralyk</dd></div><div><dt><code>burç, in, boý</code></dt><dd>tegelek burç, in, beýiklik</dd></div></dl><h3>Düwme</h3><p>Düwmä basylanda onuň içindäki buýruklar işleýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+sany = 0
+düwme &quot;Bas&quot;
+    sany = sany + 1
+    ýaz sany + &quot; gezek basdyň&quot;
+boldy
+soňy</code></pre></div><h3>Surat</h3><p>Suraty ilki <b>Faýl goş</b> bilen kodyň ýanyndaky bukja goşuň. Adyny edil faýldaky ýaly ýazyň. <code>arassala</code> sahypany boşadýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+arkafon &quot;arka.jpg&quot;
+surat &quot;pişik.png&quot;
+soňy</code></pre></div><h3>Ýatda galdyrmak</h3><p><code>sakla</code> bahany ýazyp goýýar, <code>ýatdan</code> okaýar (ýok bolsa ikinji bahany berýär), <code>unut</code> pozýar.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+sany = ýatdan(&quot;açylyş&quot;, 0) + 1
+sakla &quot;açylyş&quot;, sany
+ýaz &quot;Programma &quot; + sany + &quot; gezek açyldy&quot;
+soňy</code></pre></div><div class="res"><span>Netije</span><pre>Programma 1 gezek açyldy</pre></div><h3>Surat çyzmak</h3><p>Gyzyl ok galam ýaly: <code>öňe</code> we <code>yza</code> ýöreýär we çyzýar, <code>saga</code> we <code>çepe</code> öwrülýär.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+gaýtala 4 gezek
+    öňe 80
+    saga 90
+boldy
+soňy</code></pre></div><h3>Ýönekeý oýun</h3><dl><div><dt><code>zemin x, beýiklik, in</code></dt><dd>ýer bölegi (beýiklik 100-den uly bolsa howada durýar)</dd></div><div><dt><code>gahryman x, beýiklik</code></dt><dd>oýunçy (hökman bir sany)</dd></div><div><dt><code>teňňe x, beýiklik</code></dt><dd>ýygnalýan teňňe</dd></div><div><dt><code>maksat x, beýiklik</code></dt><dd>baýdak; ýetseň içindäki buýruklar işleýär</dd></div></dl><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+arkafon gök
+zemin 0, 60, 300
+zemin 380, 60, 250
+gahryman 40, 60
+teňňe 200, 100
+maksat 560, 60
+    ýaz &quot;Ýeňdiň!&quot;
+boldy
+soňy</code></pre></div><p>Böküş takmynan 100 beýiklige we 120 öňe ýetýär. Zeminleriň arasyny 70–90 goýuň.</p><div class="task"><b>Ýumuş</b><p>Basanyňda tötän san (1-6) görkezýän "Kub zyň" düwmesini ýasaň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+düwme &quot;Kub zyň&quot;
+    san &quot;1-6&quot;
+    ýaz san
+boldy
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak6">Öňki sapak</a><a href="#sapak8">Indiki sapak</a></nav></section><section id="sapak8"><p class="num">8-nji sapak</p><h2>Jemleýji taslama</h2><p>Indi öwrenen zatlaryňyzy birleşdireliň: soraglar sanawy, iş, gaýtalama, şert we iň gowy netijäni ýatda saklamak.</p><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+soraglar = [&quot;Türkmenistanyň paýtagty? &quot;, &quot;5 x 6 näçe? &quot;, &quot;Bir hepdede näçe gün bar? &quot;]
+jogaplar = [&quot;aşgabat&quot;, &quot;30&quot;, &quot;7&quot;]
+bal = 0
+
+iş barla(berlen, dogrusy)
+    gaýtar kiçelt(berlen) = dogrusy
+boldy
+
+her i aralyk(1, uzynlyk(soraglar)) içinde
+    jogap soraglar[i]
+    eger barla(jogap, jogaplar[i])
+        ýaz &quot;Dogry!&quot;
+        bal = bal + 1
+    bolmasa
+        ýaz &quot;Nädogry. Jogaby: &quot; + jogaplar[i]
+    boldy
+boldy
+
+rekord = ýatdan(&quot;rekord&quot;, 0)
+eger bal &gt; rekord
+    sakla &quot;rekord&quot;, bal
+    ýaz &quot;Täze rekord!&quot;
+boldy
+ýaz &quot;Balyň: &quot; + bal + &quot; / &quot; + uzynlyk(soraglar)
+soňy</code></pre></div><div class="warn"><b>Üns beriň</b><ul><li><code>x = jogap sorag</code> işlemeýär. Soragy sanawdan almak üçin setiri <code>jogap soraglar[i]</code> diýip ýazyň, jogap <code>jogap</code> adynda saklanýar.</li><li><code>soraglar</code> we <code>jogaplar</code> sanawlarynyň tertibi birmeňzeş bolmaly.</li></ul></div><div class="task"><b>Ýumuş</b><p>Bäsleşige ýene iki sorag goşuň. Ahyrynda bal doly bolsa "Berekella!" diýip ýazdyryň.</p><details><summary>Çözgüdini görkez</summary><div class="code"><button type="button">Göçür</button><pre><code>başlangyç
+# soraglar we jogaplar sanawyna täze setirleri goşuň
+bal = 5
+jemi_sorag = 5
+eger bal = jemi_sorag
+    ýaz &quot;Berekella!&quot;
+boldy
+soňy</code></pre></div></details></div><nav class="pn"><a href="#sapak7">Öňki sapak</a><a href="#top">Sapaklaryň sanawy</a></nav></section></main><script>document.addEventListener('click',function(ev){var b=ev.target.closest('.code button');if(!b)return;
+var t=b.parentNode.querySelector('code').textContent;
+function done(ok){b.textContent=ok?'Göçürildi':'Bolmady';setTimeout(function(){b.textContent='Göçür'},1500)}
+function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}
+if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old()});</script></body></html>

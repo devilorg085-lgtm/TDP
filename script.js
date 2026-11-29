@@ -102,3 +102,11 @@ document.querySelectorAll('form.send').forEach(f=>f.onsubmit=async e=>{
   }catch(err){s.textContent='Iberilmedi. Internedi barlap, gaýtadan synanyşyň.'}
   b.disabled=false;
 });
+
+// slaýd suraty: jpg tapylmasa png, jpeg, webp synalýar
+document.querySelectorAll('.slide img').forEach((img,i)=>{
+  const rest=['png','jpeg','webp'];
+  const next=()=>{const e=rest.shift();if(e)img.src='slayd'+(i+1)+'.'+e;else{const b=img.parentNode;b.classList.add('empty-slide');b.textContent='slayd'+(i+1)+' garaşylýar'}};
+  img.addEventListener('error',next);
+  if(img.complete&&!img.naturalWidth)next();
+});
