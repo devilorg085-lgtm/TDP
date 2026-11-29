@@ -1,0 +1,26 @@
+[
+ {
+  "id": "oyun",
+  "owner": "TPD",
+  "name": "Teňňe ýygna",
+  "date": "2026-11-29",
+  "open": true,
+  "about": "Bök, teňňeleri ýygna we baýdaga ýet."
+ },
+ {
+  "id": "tapmaca",
+  "owner": "TPD",
+  "name": "San tapmaca",
+  "date": "2026-11-29",
+  "open": true,
+  "about": "1-100 aralygyndaky gizlin sany tap."
+ },
+ {
+  "id": "yyldyz",
+  "owner": "TPD",
+  "name": "Ýyldyz",
+  "date": "2026-11-29",
+  "open": false,
+  "about": "Galam bilen ýyldyz çyzýar."
+ }
+]

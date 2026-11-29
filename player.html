@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>TPD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;background:#0f131a;color:#d7dce5;font:14px system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+svg{width:20px;height:20px;display:block}
+button{background:none;color:inherit;border:0;border-radius:8px;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;font:inherit}
+button:active{background:#2a3342}
+header{display:flex;align-items:center;gap:2px;padding:6px 8px;background:#171d27}
+header b{color:#4ade80;font:700 18px monospace;margin-right:auto}
+#run{background:#16a34a;color:#fff;margin-left:4px;width:48px}#stop{color:#f87171}
+#bar{display:flex;align-items:center;background:#131821;border-bottom:1px solid #232b38;padding:0 8px}
+#bar svg{width:16px;height:16px;color:#7c8794;margin-right:6px}
+select{flex:1;background:#131821;color:#d7dce5;border:0;padding:8px 0;font:inherit}
+#ed{flex:1.5;min-height:0;display:flex;font:15px/22px ui-monospace,"Roboto Mono",monospace}
+#nums{width:38px;overflow:hidden;background:#131821;color:#535e70;text-align:right;padding:8px 8px 40px 0;white-space:pre;flex-shrink:0}
+#nums .bad{background:#b91c1c;color:#fff}
+#wrap{flex:1;position:relative;min-width:0}
+#hl,#code{position:absolute;inset:0;width:100%;height:100%;padding:8px 10px 40px;font:inherit;white-space:pre;tab-size:4;letter-spacing:0;font-variant-ligatures:none}
+#hl{overflow:hidden;pointer-events:none}
+#code{background:transparent;color:transparent;caret-color:#fff;border:0;outline:0;resize:none;overflow:auto}
+#code::selection{background:#3b82f655}
+.k{color:#c792ea}.s{color:#a5d6a7}.n{color:#ffb86c}.c{color:#5c6779}.d{color:#67d4f5}
+#keys{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;background:#171d27;flex-shrink:0}
+#keys button{flex-shrink:0;background:#252e3c;padding:0 11px;height:34px;white-space:nowrap;font-family:monospace}
+#term{flex:1;min-height:0;display:flex;flex-direction:column;background:#07090c}
+#th{display:flex;align-items:center;padding:0 8px 0 12px;border-top:2px solid #16a34a;color:#7c8794;font-size:12px}
+#th span{margin-right:auto}#th button{height:30px}#th svg{width:16px;height:16px}
+#out{flex:1;min-height:0;overflow:auto;padding:4px 12px 10px;font:14px/1.6 monospace;white-space:pre-wrap}
+#out input{background:transparent;color:#fde047;border:0;border-bottom:1px solid #fde047;outline:0;font:inherit;width:9em}
+canvas{display:block;background:#fff;border-radius:8px;width:min(100%,300px,32vh);margin:4px auto}
+.err{color:#f87171}.dim{color:#7c8794}
+#help2{position:fixed;inset:0;background:#0f131a;overflow:auto;padding:16px;display:none;line-height:1.6;z-index:2}
+#help2 h3{color:#4ade80;margin:14px 0 4px}#help2 pre{background:#171d27;border-radius:8px;padding:10px;margin:6px 0}
+#help2 button{position:fixed;top:8px;right:8px;background:#252e3c}
+#files{position:fixed;inset:0;background:#0f131a;display:flex;flex-direction:column;z-index:1}
+#crumb{padding:6px 12px;background:#131821;border-bottom:1px solid #232b38;display:flex;flex-wrap:wrap;align-items:center;font-family:monospace}
+#crumb button{height:30px;min-width:0;padding:0 5px;color:#67d4f5}
+#note{color:#facc15;padding:0 12px}
+#list{flex:1;overflow:auto}
+.row{display:flex;align-items:center;border-bottom:1px solid #1b222e}
+.row button:first-child{flex:1;justify-content:flex-start;gap:12px;height:52px;padding:0 14px;text-align:left;overflow:hidden;white-space:nowrap}
+.row i{font-style:normal;font-size:20px;width:26px}.empty{padding:30px;text-align:center;color:#7c8794}
+#acts{display:flex;gap:8px;padding:10px;background:#171d27}
+#acts button{flex:1;background:#252e3c}#acts #newfile{background:#16a34a;color:#fff}
+#fname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+header #back{font-size:22px}
+#term{position:fixed;inset:0;z-index:3;display:none;background:#0b0d10}
+.running #term{display:flex}
+#th{background:#171d27;border:0;padding:6px 8px;font-size:15px;color:#d7dce5}#th span{margin:0 auto}#th button{height:36px;font-size:18px}
+#out{padding:12px;display:flex;flex-direction:column;align-items:stretch;background-size:cover;background-position:center}
+#out>*{flex-shrink:0;max-width:100%}
+#out img{align-self:flex-start;height:auto;object-fit:contain}
+#out>button{align-self:flex-start;background:#2563eb;color:#fff;height:auto;padding:10px 18px;margin:4px 0}
+canvas{align-self:center;width:min(100%,360px)}
+#dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:4;padding:20px}
+#box{background:#1c2431;border-radius:12px;padding:16px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+#box input{background:#0f131a;color:#fff;border:1px solid #3b475a;border-radius:8px;padding:10px;font:inherit}
+#box button{background:#2b3546;height:42px}#box button.ok{background:#16a34a;color:#fff}#box button.red{background:#b91c1c;color:#fff}
+#box img{max-width:100%;max-height:50vh;object-fit:contain}
+.row i{width:26px;display:flex;justify-content:center}.row i svg{width:24px;height:24px}i.dir{color:#facc15}i.file{color:#4ade80}i.img{color:#67d4f5}
+#crumb button{gap:5px}#crumb svg{width:16px;height:16px}#acts button{gap:6px}
+#out .dim{display:flex;align-items:center;gap:6px}.dim svg{width:16px;height:16px}
+#out.game{position:relative;overflow:hidden;background-color:#7dd3fc;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#out.game>*{position:relative;z-index:1;text-shadow:0 1px 3px #000}
+#out.game>#game{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;background:none;border-radius:0;z-index:0}
+#out.game>#pad{position:absolute;left:0;right:0;bottom:18px;display:flex;gap:14px;padding:0 18px;z-index:2}
+.pb{width:70px;height:70px;border-radius:50%;background:#0007;color:#fff;display:flex;align-items:center;justify-content:center;touch-action:none}
+.pb svg{width:36px;height:36px;pointer-events:none}.pb:active{background:#000b}.pb.up{margin-left:auto}
+#out .win{margin-top:60px;align-self:center;font-size:30px;font-weight:800;color:#fff}
+#pal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;z-index:4}
+#psheet{background:#1c2431;width:100%;max-height:100%;overflow:auto;border-radius:16px 16px 0 0;padding:12px;display:flex;flex-direction:column;gap:10px}
+#ph{display:flex;align-items:center;justify-content:space-between}
+#sw{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#sw button{flex-direction:column;height:auto;padding:6px 0;font-size:12px;gap:4px}#sw i{width:34px;height:34px;border-radius:50%;border:2px solid #fff6}
+#prev{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 18px monospace;color:#fff;text-shadow:0 0 4px #000}
+#psheet label{display:flex;align-items:center;gap:10px;font-size:12px}#psheet label input{flex:1;margin-left:auto;max-width:72%}
+#psheet input[type=range]{-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;background:#456}
+#hh{background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)!important}
+#psheet input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #1c2431}
+#padd{background:#16a34a;color:#fff;height:44px}
+
+#out{flex:1;height:100%}
+</style></head><body><div id="title" hidden></div><div id="out"></div>
+<script>
+/*CORE*/
+const norm=s=>s.toLowerCase().replace(/[ýňşöüäçž]/g,c=>({'ý':'y','ň':'n','ş':'s','ö':'o','ü':'u','ä':'a','ç':'c','ž':'z'}[c]));
+class TErr extends Error{constructor(m,l){super(m);this.line=l}}
+const STOP={};
+const COLORS={gyzyl:'#ef4444',yasyl:'#22c55e',gok:'#3b82f6',sary:'#facc15',gara:'#000000',ak:'#ffffff',cal:'#9ca3af',gulgune:'#ec4899',melewse:'#a855f7',mamis:'#f97316',gonur:'#92400e'};
+const RESERVED=new Set('baslangyc sony eger bolmasa gaytala her boldy is gaytar dur gec we ya-da dal dogry yalan yaz'.split(' '));
+
+function lex(text,n){
+  const re=/\s*(?:(#|\/\/|<--).*|("[^"]*"|“[^”]*”)|(\d+(?:\.\d+)?)|(ýa-da|ya-da)(?![\p{L}\p{N}_])|([\p{L}_][\p{L}\p{N}_]*)|(<=|>=|!=|[-+*\/%=<>(),\[\]])|(\S))/giuy;
+  const t=[];let m;
+  while((m=re.exec(text))){
+    if(m[1])break;
+    if(m[2])t.push({k:'str',v:m[2].slice(1,-1)});
+    else if(m[3])t.push({k:'num',v:+m[3]});
+    else if(m[4])t.push({k:'id',v:'ýa-da',n:'ya-da'});
+    else if(m[5])t.push({k:'id',v:m[5],n:norm(m[5])});
+    else if(m[6])t.push({k:'op',v:m[6]});
+    else throw new TErr(m[7]==='"'?'Dyrnak ýapylmandyr':'Näbelli belgi: '+m[7],n);
+  }
+  return t;
+}
+
+function expr(t,i,line){
+  const levels=[['ya-da'],['we'],['=','!=','<','>','<=','>='],['+','-'],['*','/','%']];
+  const key=x=>x&&(x.k==='op'?x.v:x.k==='id'?x.n:null);
+  const is=v=>t[i]&&t[i].k==='op'&&t[i].v===v;
+  function bin(l){
+    if(l===levels.length)return unary();
+    let a=bin(l+1);
+    while(levels[l].includes(key(t[i]))){const o=key(t[i++]);a={o,a,b:bin(l+1)}}
+    return a;
+  }
+  function items(close){
+    const a=[];
+    while(!is(close)){
+      if(!t[i])throw new TErr('"'+close+'" ýetenok',line);
+      a.push(bin(0));
+      if(is(','))i++;else if(!is(close))throw new TErr('"," ýa-da "'+close+'" gerek',line);
+    }
+    i++;return a;
+  }
+  function unary(){
+    const x=t[i++];
+    if(!x)throw new TErr('Setir doly däl',line);
+    if(x.k==='op'&&x.v==='-')return{o:'neg',a:unary()};
+    if(x.k==='id'&&x.n==='dal')return{o:'not',a:bin(2)};
+    let e;
+    if(x.k==='num'||x.k==='str')e={v:x.v};
+    else if(x.k==='op'&&x.v==='('){e=bin(0);if(!is(')'))throw new TErr('")" ýetenok',line);i++}
+    else if(x.k==='op'&&x.v==='[')e={list:items(']')};
+    else if(x.k==='id'){
+      if(x.n==='dogry')e={v:true};
+      else if(x.n==='yalan')e={v:false};
+      else if((x.n==='san'||x.n==='jogap')&&t[i]&&t[i].k==='str')e={special:x.n,a:unary()};
+      else if(RESERVED.has(x.n))throw new TErr('Bu söz bu ýerde ulanylmaýar: '+x.v,line);
+      else if(is('(')){i++;e={call:x.n,name:x.v,args:items(')')}}
+      else e={id:x.n,name:x.v};
+    }else throw new TErr('Nädogry ýazylan: '+x.v,line);
+    while(is('[')){i++;const k=bin(0);if(!is(']'))throw new TErr('"]" ýetenok',line);i++;e={at:e,k}}
+    return e;
+  }
+  const e=bin(0);return[e,i];
+}
+function whole(t,line){const[e,i]=expr(t,0,line);if(i<t.length)throw new TErr('Artykmaç söz: '+t[i].v,line);return e}
+function argList(t,line){
+  // salamla("a", 2) we salamla "a", 2 ikisi hem bolýar
+  if(t.length&&t[0].v==='('&&t[0].k==='op'){
+    let d=0,j=0;
+    for(;j<t.length;j++){if(t[j].k!=='op')continue;if(t[j].v==='(')d++;else if(t[j].v===')'&&--d===0)break}
+    if(j===t.length-1)t=t.slice(1,-1);
+  }
+  const a=[];let i=0;
+  while(i<t.length){const[e,j]=expr(t,i,line);a.push(e);i=j;if(t[i]&&t[i].v===',')i++}
+  return a;
+}
+
+function parse(src){
+  const L=[];
+  src.split('\n').forEach((s,i)=>{const tok=lex(s,i+1);if(tok.length)L.push({n:i+1,t:tok})});
+  const word=l=>l&&l.t[0].k==='id'?l.t[0].n:'';
+  if(word(L[0])!=='baslangyc')throw new TErr('Programma "başlangyç" bilen başlamaly',L[0]?L[0].n:1);
+  const last=L[L.length-1];
+  if(L.length<2||word(last)!=='sony')throw new TErr('Programmanyň ahyrynda "soňy" ýok',last.n);
+  let p=1,title='';const end=L.length-1,funcs={};
+  const closes=(l,w)=>word(l)===w&&l.t[1]&&l.t[1].v==='/';
+  if(word(L[p])==='bas'){
+    const head=L[p++];
+    while(p<end&&!closes(L[p],'bas')){
+      const l=L[p++];
+      if(word(l)==='at'&&l.t[1]&&l.t[1].k==='str')title=l.t[1].v;
+      else throw new TErr('Baş bölüminde diňe: at "..."',l.n);
+    }
+    if(p>=end)throw new TErr('"baş/" ýok',head.n);
+    p++;
+  }
+  function block(h,orElse){
+    const out=[];
+    for(;;){
+      if(p>=end)throw new TErr('"boldy" ýok ('+h.t[0].v+' üçin)',h.n);
+      const w=word(L[p]);
+      if(w==='boldy'){p++;return out}
+      if(orElse&&w==='bolmasa')return out;
+      out.push(stmt());
+    }
+  }
+  function ifNode(l,cond){
+    if(!cond.length)throw new TErr('"eger"-den soň şert ýok',l.n);
+    const n={s:'if',line:l.n,c:whole(cond,l.n),a:null,b:[]};
+    n.a=block(l,true);
+    if(word(L[p-1])!=='boldy'){
+      const e=L[p++];
+      if(e.t.length===1)n.b=block(e,false);
+      else if(e.t[1].n==='eger')n.b=[ifNode(e,e.t.slice(2))];
+      else throw new TErr('"bolmasa"-dan soň diňe "eger" bolup biler',e.n);
+    }
+    return n;
+  }
+  function style(l){
+    const k=word(l),v=l.t.slice(1).filter(x=>x.v!==',').map(x=>x.k==='id'?x.n:x.v),n=v[0];
+    const bad=m=>{throw new TErr(m,l.n)};
+    if(!v.length)bad('Görnüşiň bahasy ýok: '+l.t[0].v);
+    const color=c=>COLORS[norm(String(c))]||(/^#([0-9a-f]{3}){1,2}$/i.test(c)?c:bad('Näbelli reňk: '+c));
+    const px=x=>typeof x==='number'?x+'px':bad('San gerek, mysal: 10 pks');
+    const pick=(map,x)=>map[x]!==undefined?map[x]:bad('Näbelli baha: '+x);
+    switch(k){
+      case'renk':return{color:color(n)};
+      case'fon':return{background:color(n)};
+      case'ululyk':return{fontSize:typeof n==='number'?px(n):pick({kici:'13px',orta:'17px',ortaca:'17px',uly:'28px'},n)};
+      case'galynlyk':return{fontWeight:pick({ince:'300',orta:'500',ortaca:'500',yogyn:'800'},n)};
+      case'yerlesis':{
+        const o={};
+        for(const x of v){
+          if(x==='cep')o.alignSelf='flex-start';else if(x==='orta')o.alignSelf='center';else if(x==='sag')o.alignSelf='flex-end';
+          else if(x==='asak')o.marginTop='auto';else if(x==='yokary')o.order='-1';else bad('Näbelli ýer: '+x);
+        }
+        return o;
+      }
+      case'bosluk':return{margin:px(n)};
+      case'icbosluk':return{padding:px(n)};
+      case'burc':return{borderRadius:px(n)};
+      case'in':return{width:px(n)};
+      case'boy':return{height:px(n)};
+      default:bad('Näbelli görnüş: '+l.t[0].v);
+    }
+  }
+  function stmt(){
+    const l=L[p++],t=l.t,w=word(l),line=l.n,rest=t.slice(1);
+    const need=()=>{if(!rest.length)throw new TErr('Buýrugyň dowamy ýok',line);return whole(rest,line)};
+    const args=(count,usage)=>{const a=argList(rest,line);if(a.length!==count)throw new TErr('Şeýle ýaz: '+usage,line);return a};
+    if(t[0].k!=='id')throw new TErr('Setir buýruk bilen başlamaly',line);
+    if(t[1]&&t[1].k==='op'&&(t[1].v==='='||t[1].v==='[')){
+      const eq=t.findIndex((x,i)=>{if(i<1||x.v!=='='||x.k!=='op')return false;let d=0;for(let j=1;j<i;j++){if(t[j].v==='['&&t[j].k==='op')d++;if(t[j].v===']'&&t[j].k==='op')d--}return d===0});
+      if(eq>0){
+        if(RESERVED.has(w))throw new TErr('Bu söz at bolup bilmez: '+t[0].v,line);
+        const target=whole(t.slice(0,eq),line);
+        return{s:'set',line,target,e:whole(t.slice(eq+1),line)};
+      }
+    }
+    if(t[1]&&['<','>','<=','>=','!='].includes(t[1].v))throw new TErr('Deňeşdirmek üçin öňüne "eger" ýaz',line);
+    if((w==='san'||w==='jogap')&&rest.length)return{s:'set',line,target:{id:w},e:{special:w,a:need()}};
+    switch(w){
+      case'boldy':throw new TErr('Bu "boldy" artyk',line);
+      case'bolmasa':throw new TErr('"bolmasa" diňe "eger"-iň içinde bolýar',line);
+      case'yaz':return{s:'print',line,e:need()};
+      case'surat':return{s:'image',line,e:need()};
+      case'arkafon':
+        if(rest.length===1&&COLORS[rest[0].n])return{s:'bg',line,e:{v:rest[0].n}};
+        return{s:'bg',line,e:need()};
+      case'arassala':return{s:'clear',line};
+      case'garas':return{s:'wait',line,e:need()};
+      case'sakla':{const a=args(2,'sakla "at", baha');return{s:'save',line,a}}
+      case'unut':return{s:'forget',line,e:need()};
+      case'one':case'yza':case'saga':case'cepe':return{s:'draw',line,c:w,e:need()};
+      case'dur':return{s:'break',line};
+      case'gec':return{s:'continue',line};
+      case'gaytar':return{s:'return',line,e:rest.length?need():{v:''}};
+      case'eger':return ifNode(l,rest);
+      case'zemin':case'gahryman':case'tenne':return{s:'game',line,c:w,args:argList(rest,line),body:null};
+      case'maksat':{const a=argList(rest,line);return{s:'game',line,c:w,args:a,body:block(l)}}
+      case'duwme':{const e=need();return{s:'button',line,e,body:block(l)}}
+      case'gornus':{
+        if(rest.length)throw new TErr('"görnüş" ýeke özi ýazylmaly',line);
+        const props=[];
+        while(p<end&&!closes(L[p],'gornus'))props.push(style(L[p++]));
+        if(p>=end)throw new TErr('"görnüş/" ýok',line);
+        p++;return{s:'style',line,props};
+      }
+      case'gaytala':{
+        let r=rest,mode='forever',e=null;
+        const tail=r.length?r[r.length-1].n:'';
+        if(tail==='bolsa'){mode='while';e=whole(r.slice(0,-1),line)}
+        else if(r.length){mode='times';if(tail==='gezek')r=r.slice(0,-1);e=whole(r,line)}
+        return{s:'loop',line,mode,e,body:block(l)};
+      }
+      case'her':{
+        let r=rest.slice(1);
+        if(r.length&&r[r.length-1].n==='icinde')r=r.slice(0,-1);
+        if(!rest.length||rest[0].k!=='id'||!r.length)throw new TErr('Şeýle ýaz: her at atlar içinde',line);
+        return{s:'each',line,id:rest[0].n,e:whole(r,line),body:block(l)};
+      }
+      case'is':{
+        if(!rest.length||rest[0].k!=='id'||RESERVED.has(rest[0].n))throw new TErr('Işiň ady gerek',line);
+        if(funcs[rest[0].n])throw new TErr('Bu iş eýýäm bar: '+rest[0].v,line);
+        const f={args:rest.slice(1).filter(x=>x.k==='id').map(x=>x.n),body:null};
+        funcs[rest[0].n]=f;f.body=block(l);
+        return{s:'nop',line};
+      }
+    }
+    return{s:'call',line,e:{call:w,name:t[0].v,args:argList(rest,line)}};
+  }
+  const body=[];
+  while(p<end)body.push(stmt());
+  return{title,body,funcs};
+}
+
+const show=v=>v===true?'dogry':v===false?'ýalan':typeof v==='number'?String(+v.toFixed(10)):Array.isArray(v)?'['+v.map(show).join(', ')+']':String(v);
+const toValue=r=>{r=String(r).trim();return/^-?\d+([.,]\d+)?$/.test(r)?+r.replace(',','.'):r};
+const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)?a.length===b.length&&a.every((x,i)=>same(x,b[i])):
+  // 30 bilen "30" deň hasaplanýar
+  typeof a==='number'&&typeof b==='string'?a===toValue(b):typeof a==='string'&&typeof b==='number'?toValue(a)===b:a===b;
+function random(r,line){
+  const m=String(r).match(/^\s*(-?\d+)\s*-\s*(-?\d+)\s*$/);
+  if(!m)throw new TErr('Şeýle ýazmaly: san "1-100"',line);
+  const a=Math.min(+m[1],+m[2]),b=Math.max(+m[1],+m[2]);
+  return a+Math.floor(Math.random()*(b-a+1));
+}
+// taýýar gurallar: [argument sany, funksiýa]
+const TOOLS=(()=>{
+  const bad=(m,l)=>{throw new TErr(m,l)};
+  const N=(v,l)=>typeof v==='number'?v:bad('San gerek: '+show(v),l);
+  const A=(v,l)=>Array.isArray(v)?v:bad('Sanaw gerek: '+show(v),l);
+  const S=(v,l)=>Array.isArray(v)?v:typeof v==='string'||typeof v==='number'?String(v):bad('Tekst ýa-da sanaw gerek',l);
+  const nums=(a,l)=>{const x=a.length===1&&Array.isArray(a[0])?a[0]:a;if(!x.length)bad('Sanaw boş',l);return x.map(v=>N(v,l))};
+  const room=(n,l)=>{if(n>10000)bad('Sanaw gaty uly',l)};
+  return{
+    gos:[2,([a,v],l)=>{A(a,l).push(v);room(a.length,l);return a}],
+    ayyr:[2,([a,i],l)=>{A(a,l);if(!Number.isInteger(i)||i<1||i>a.length)bad('Sanawda beýle orun ýok: '+show(i),l);return a.splice(i-1,1)[0]}],
+    uzynlyk:[1,([a],l)=>S(a,l).length],
+    bar:[2,([a,v],l)=>Array.isArray(a)?a.some(x=>same(x,v)):String(S(a,l)).includes(show(v))],
+    tap:[2,([a,v],l)=>(Array.isArray(a)?a.findIndex(x=>same(x,v)):String(S(a,l)).indexOf(show(v)))+1],
+    aralyk:[2,([a,b],l)=>{N(a,l);N(b,l);room(Math.abs(b-a),l);const s=a<=b?1:-1,r=[];for(let x=a;s>0?x<=b:x>=b;x+=s)r.push(x);return r}],
+    tertiple:[1,([a],l)=>[...A(a,l)].sort((x,y)=>typeof x==='number'&&typeof y==='number'?x-y:show(x).localeCompare(show(y),'tk'))],
+    garysdyr:[1,([a],l)=>{const r=[...A(a,l)];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}],
+    sayla:[1,([a],l)=>{S(a,l);const x=Array.isArray(a)?a:String(a);if(!x.length)bad('Sanaw boş',l);return x[Math.floor(Math.random()*x.length)]}],
+    jemi:[1,([a],l)=>A(a,l).reduce((s,v)=>s+N(v,l),0)],
+    ulusy:[-1,(a,l)=>Math.max(...nums(a,l))],
+    kicisi:[-1,(a,l)=>Math.min(...nums(a,l))],
+    tegelekle:[1,([x],l)=>Math.round(N(x,l))],
+    bitin:[1,([x],l)=>Math.trunc(N(x,l))],
+    modul:[1,([x],l)=>Math.abs(N(x,l))],
+    kok:[1,([x],l)=>N(x,l)<0?bad('Otrisatel sanyň köki ýok',l):Math.sqrt(x)],
+    ulalt:[1,([x])=>show(x).toLocaleUpperCase('tk')],
+    kicelt:[1,([x])=>show(x).toLocaleLowerCase('tk')],
+    bolek:[3,([a,i,n],l)=>{N(i,l);N(n,l);const x=Array.isArray(a)?a:show(a);return x.slice(Math.max(0,i-1),Math.max(0,i-1+n))}],
+    bol:[2,([s,d])=>show(s).split(show(d))],
+    birlesdir:[2,([a,d],l)=>A(a,l).map(show).join(show(d))],
+    calys:[3,([s,a,b])=>show(s).split(show(a)).join(show(b))],
+    sana:[1,([x],l)=>{const v=typeof x==='number'?x:toValue(x);return typeof v==='number'?v:bad('Sana öwrüp bolmaýar: '+show(x),l)}],
+    sanmy:[1,([x])=>typeof x==='number'],
+    yatdan:[2,([k,d],l,io)=>{const v=io.load(show(k));return v===undefined?d:v}],
+  };
+})();
+
+async function run(prog,io){
+  let steps=0,depth=0,slice=Date.now();
+  const globals=new Map();
+  function num(v,line){if(typeof v!=='number')throw new TErr('San gerek: '+show(v),line);return v}
+  function index(a,k,line){
+    if(!Array.isArray(a)&&typeof a!=='string')throw new TErr('[ ] diňe sanawda we tekstde işleýär',line);
+    if(!Number.isInteger(k)||k<1||k>a.length)throw new TErr('Sanawda beýle orun ýok: '+show(k)+' (1-den '+a.length+' çenli)',line);
+    return k-1;
+  }
+  async function pause(ms){
+    const until=Date.now()+ms;
+    do{await new Promise(r=>setTimeout(r,Math.min(50,Math.max(0,until-Date.now()))));if(io.stopped())throw STOP}while(Date.now()<until);
+    slice=Date.now();
+  }
+  async function tick(){
+    if(io.stopped())throw STOP;
+    // uzyn gaýtalamada ekran doňmaz ýaly dynç ber
+    if(++steps%200===0&&Date.now()-slice>12)await pause(0);
+  }
+  async function ask(q){const r=await io.ask(q);if(io.stopped())throw STOP;slice=Date.now();return toValue(r)}
+  async function val(e,env,line){
+    if('v'in e)return e.v;
+    if(e.id){
+      if(env.has(e.id))return env.get(e.id);
+      if(globals.has(e.id))return globals.get(e.id);
+      throw new TErr('Näbelli at: '+(e.name||e.id),line);
+    }
+    if(e.list){const r=[];for(const x of e.list)r.push(await val(x,env,line));return r}
+    if(e.at){const a=await val(e.at,env,line),k=await val(e.k,env,line);return a[index(a,k,line)]}
+    if(e.special){const a=await val(e.a,env,line);return e.special==='san'?random(a,line):ask(show(a))}
+    if(e.call){
+      const args=[];for(const x of e.args)args.push(await val(x,env,line));
+      return call(e,args,line);
+    }
+    const a=await val(e.a,env,line);
+    if(e.o==='neg')return -num(a,line);
+    if(e.o==='not')return !a;
+    if(e.o==='ya-da')return !!(a||await val(e.b,env,line));
+    if(e.o==='we')return !!(a&&await val(e.b,env,line));
+    const b=await val(e.b,env,line);
+    switch(e.o){
+      case'=':return same(a,b);
+      case'!=':return !same(a,b);
+      case'+':{
+        if(typeof a==='number'&&typeof b==='number')return a+b;
+        const r=show(a)+show(b);if(r.length>100000)throw new TErr('Tekst gaty uzyn',line);return r;
+      }
+    }
+    if(['<','>','<=','>='].includes(e.o)&&typeof a==='string'&&typeof b==='string'){const c=a.localeCompare(b,'tk');return{'<':c<0,'>':c>0,'<=':c<=0,'>=':c>=0}[e.o]}
+    const cmp=['<','>','<=','>='].includes(e.o),conv=v=>cmp&&typeof v==='string'?toValue(v):v;
+    const x=num(conv(a),line),y=num(conv(b),line);
+    if((e.o==='/'||e.o==='%')&&y===0)throw new TErr('Nola bölüp bolmaýar',line);
+    return{'-':()=>x-y,'*':()=>x*y,'/':()=>x/y,'%':()=>x%y,'<':()=>x<y,'>':()=>x>y,'<=':()=>x<=y,'>=':()=>x>=y}[e.o]();
+  }
+  async function call(e,args,line){
+    const f=Object.hasOwn(prog.funcs,e.call)?prog.funcs[e.call]:null;
+    if(f){
+      if(args.length!==f.args.length)throw new TErr(e.name+': '+f.args.length+' maglumat gerek',line);
+      if(++depth>200)throw new TErr('Iş özüni gaty köp çagyrdy',line);
+      await tick();
+      const r=await exec(f.body,new Map(f.args.map((a,k)=>[a,args[k]])));
+      depth--;
+      if(r&&r.type!=='return')loose(r);
+      return r?r.value:'';
+    }
+    if(Object.hasOwn(TOOLS,e.call)){
+      const[count,fn]=TOOLS[e.call];
+      if(count>=0&&args.length!==count)throw new TErr(e.name+': '+count+' maglumat gerek',line);
+      return fn(args,line,io);
+    }
+    throw new TErr('Näbelli buýruk: '+e.name,line);
+  }
+  function loose(r){throw new TErr(r.type==='return'?'"gaýtar" diňe işiň içinde bolýar':'"dur" we "geç" diňe gaýtalamanyň içinde bolýar',r.line)}
+  async function exec(list,env){
+    const set=(id,v)=>(env.has(id)||!globals.has(id)?env:globals).set(id,v);
+    for(const n of list){
+      await tick();
+      const L=n.line,ev=e=>val(e,env,L);
+      switch(n.s){
+        case'set':{
+          const v=await ev(n.e),t=n.target;
+          if(t.id)set(t.id,v);
+          else if(t.at){const a=await ev(t.at),k=await ev(t.k);if(!Array.isArray(a))throw new TErr('Diňe sanawyň ornuny üýtgedip bolýar',L);a[index(a,k,L)]=v}
+          else throw new TErr('"=" belgisiniň çepinde at bolmaly',L);
+          break;
+        }
+        case'print':io.print(show(await ev(n.e)));if(++steps%50===0)await pause(0);break;
+        case'wait':{const s=num(await ev(n.e),L);await pause(Math.max(0,s)*1000);break}
+        case'save':{const k=show(await ev(n.a[0]));io.save(k,await ev(n.a[1]));break}
+        case'forget':io.save(show(await ev(n.e)),undefined);break;
+        case'draw':await io.draw(n.c,num(await ev(n.e),L));break;
+        case'image':await io.image(show(await ev(n.e)),L);break;
+        case'bg':io.background(show(await ev(n.e)),L);break;
+        case'clear':io.clear();break;
+        case'style':io.style(Object.assign({},...n.props));break;
+        case'button':{
+          const scope=new Map(env===globals?[]:env);
+          io.button(show(await ev(n.e)),async()=>{const r=await exec(n.body,env===globals?globals:scope);if(r&&r.type!=='return')loose(r)});break;
+        }
+        case'game':{
+          const v=[];for(const a of n.args)v.push(await ev(a));
+          let img=null;
+          if(n.c==='gahryman'){if(typeof v[0]==='string')img=v.shift()}else if(typeof v[v.length-1]==='string')img=v.pop();
+          const count={zemin:3,gahryman:2,tenne:2,maksat:2}[n.c];
+          if(v.length!==count)throw new TErr({zemin:'Şeýle ýaz: zemin x, beýiklik, in',gahryman:'Şeýle ýaz: gahryman "surat", x, beýiklik',tenne:'Şeýle ýaz: teňňe x, beýiklik',maksat:'Şeýle ýaz: maksat x, beýiklik'}[n.c],L);
+          v.forEach(x=>num(x,L));
+          await io.game(n.c,v,img,n.body&&(async()=>{const r=await exec(n.body,env);if(r&&r.type!=='return')loose(r)}),L);break;
+        }
+        case'break':return{type:'break',line:L};
+        case'continue':return{type:'continue',line:L};
+        case'return':return{type:'return',value:await ev(n.e),line:L};
+        case'if':{const r=await exec(await ev(n.c)?n.a:n.b,env);if(r)return r;break}
+        case'loop':{
+          let k=0;const max=n.mode==='times'?num(await ev(n.e),L):Infinity;
+          while(k++<max&&(n.mode!=='while'||await ev(n.e))){
+            await tick();
+            const r=await exec(n.body,env);
+            if(r){if(r.type==='break')break;if(r.type==='return')return r}
+          }
+          break;
+        }
+        case'each':{
+          const a=await ev(n.e);
+          if(!Array.isArray(a)&&typeof a!=='string')throw new TErr('"her" üçin sanaw ýa-da tekst gerek',L);
+          for(const x of [...a]){
+            await tick();set(n.id,x);
+            const r=await exec(n.body,env);
+            if(r){if(r.type==='break')break;if(r.type==='return')return r}
+          }
+          break;
+        }
+        case'call':await ev(n.e);break;
+      }
+    }
+  }
+  const r=await exec(prog.body,globals);
+  if(r)loose(r);
+}
+
+const IC={"home": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10\"/></svg>", "dir": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>", "file": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6\"/></svg>", "img": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.5\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/></svg>", "more": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5h.01M12 12h.01M12 19h.01\" stroke-width=\"3.5\"/></svg>", "tab": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h13M12 7l5 5-5 5M21 5v14\"/></svg>", "ok": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 13l4 4L19 7\"/></svg>", "left": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-7 7 7 7\" /></svg>", "right": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l7 7-7 7\"/></svg>", "up": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 15l7-7 7 7\"/></svg>", "x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>"};
+// diňe işlediji: redaktor ýok
+const $=id=>document.getElementById(id),out=$('out');
+const FS=new Map(),code={value:'',scrollTop:0,blur(){}};
+let current=null,bad=0,openPath='';
+const paint=()=>{},flush=()=>{},nav=()=>{};
+const isImg=p=>/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(p),base=p=>p.slice(p.lastIndexOf('/')+1);
+let store='';
+function put(path,data){FS.set(path,{path,data});try{localStorage.setItem(store+path,data)}catch(e){}}
+function add(text,cls){const d=document.createElement('div');d.textContent=text;if(cls)d.className=cls;out.appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+function stop(){if(current){current.stop=true;current.cancel&&current.cancel();current=null}}
+
+// kod dosyasının klasörüne göre dosya bul
+function find(ref,dir){
+  const parts=ref.startsWith('/')?[]:dir.split('/').filter(Boolean);
+  for(const x of ref.split('/'))if(x==='..')parts.pop();else if(x&&x!=='.')parts.push(x);
+  const p=parts.join('/');
+  return FS.get(p)||[...FS.values()].find(f=>f.path.toLowerCase()===p.toLowerCase());
+}
+
+async function start(){
+  flush();stop();bad=0;paint();code.blur();
+  if(!document.body.classList.contains('running'))nav('run');
+  document.body.classList.add('running');
+  out.textContent='';out.removeAttribute('style');out.className='';$('title').textContent=base(openPath);
+  const job={stop:false};current=job;const dir=openPath.slice(0,openPath.lastIndexOf('/')+1),source=code.value;
+  let cv=null,g,x,y,a,moves,lines,last=null,queue;
+  function picture(ref,line){const f=find(ref,dir);if(!f||f.dir||!isImg(f.path))throw new TErr('Surat tapylmady: '+ref,line);return f.data}
+  function scene(){
+    g.clearRect(0,0,320,320);g.lineWidth=3;g.lineCap='round';g.strokeStyle='#16a34a';g.beginPath();
+    for(const l of lines){g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3])}g.stroke();
+    g.save();g.translate(x,y);g.rotate(a*Math.PI/180);g.fillStyle='#ef4444';g.beginPath();g.moveTo(12,0);g.lineTo(-7,7);g.lineTo(-7,-7);g.fill();g.restore();
+  }
+  const fail=e=>{
+    if(e===STOP||job.stop)return;
+    add((e.line?e.line+'-nji setirde ýalňyşlyk: ':'Ýalňyşlyk: ')+e.message,'err').style.background='#000c';
+    if(e.line&&code.value===source){bad=e.line;code.scrollTop=Math.max(0,(e.line-3)*22);paint()}
+  };
+  let game=null;
+  // her bukjanyň öz ýady bar
+  const memKey='.data|'+dir.replace(/\//g,'|');
+  const memory=()=>{try{return JSON.parse(FS.get(memKey).data)}catch(e){return{}}};
+  function makeGame(){
+    const c=document.createElement('canvas');c.id='game';out.classList.add('game');out.appendChild(c);
+    const G={c,land:[],coins:[],goals:[],hero:null,keys:{},got:0,won:false};
+    const pad=document.createElement('div');pad.id='pad';
+    for(const k of ['left','right','up']){
+      const b=document.createElement('div');b.className='pb '+k;b.innerHTML=IC[k];
+      b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}G.keys[k]=true;if(k==='up')G.jump=true};
+      b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>G.keys[k]=false;
+      b.oncontextmenu=e=>e.preventDefault();pad.appendChild(b);
+    }
+    out.appendChild(pad);G.pad=pad;return G;
+  }
+  function play(G){
+    const h=G.hero;if(!h){fail(new TErr('Oýunda "gahryman" ýok',0));return}
+    const g=G.c.getContext('2d'),W=34,H=50;
+    const hit=(x,y,l)=>x<l.x+l.w&&x+W>l.x&&y<l.top&&y+H>l.bottom;
+    let prev=0,acc=0;
+    function step(){
+      if(G.won)return;
+      const dir=(G.keys.right?1:0)-(G.keys.left?1:0);if(dir)h.face=dir;
+      h.x=Math.max(0,h.x+dir*3.2);
+      for(const l of G.land)if(hit(h.x,h.y,l))h.x=dir>0?l.x-W:l.x+l.w;
+      if(G.jump&&h.floor)h.vy=11;G.jump=false;
+      h.vy=Math.max(-12,h.vy-.55);h.y+=h.vy;h.floor=false;
+      for(const l of G.land)if(hit(h.x,h.y,l)){if(h.vy<=0){h.y=l.top;h.floor=true}else h.y=l.bottom-H;h.vy=0}
+      if(h.y<-150){h.x=h.sx;h.y=h.sy;h.vy=0}
+      for(const k of G.coins)if(!k.got&&h.x<k.x+12&&h.x+W>k.x-12&&h.y<k.y+12&&h.y+H>k.y-12){k.got=true;G.got++}
+      for(const m of G.goals)if(h.x<m.x+30&&h.x+W>m.x&&h.y<m.y+60&&h.y+H>m.y){
+        G.won=true;G.keys={};
+        queue=queue.then(async()=>{if(m.fn)await m.fn();else add('Ýeňdiň!','win')}).catch(fail);
+      }
+    }
+    function drawImg(img,x,y,w,hh){const k=Math.min(w/img.width,hh/img.height)||1,iw=img.width*k,ih=img.height*k;g.drawImage(img,x+(w-iw)/2,y+hh-ih,iw,ih)}
+    function render(){
+      const r=window.devicePixelRatio||1,cw=G.c.clientWidth,ch=G.c.clientHeight;
+      if(G.c.width!==Math.round(cw*r)||G.c.height!==Math.round(ch*r)){G.c.width=Math.round(cw*r);G.c.height=Math.round(ch*r)}
+      const k=Math.min(cw/340,ch/400)||1,vw=cw/k,base=ch/k-110/k,cam=Math.max(0,h.x-vw*.38);
+      g.setTransform(r*k,0,0,r*k,0,0);g.clearRect(0,0,vw,ch/k);g.translate(-cam,base);
+      for(const l of G.land){
+        const y=-l.top,hh=l.floating?l.top-l.bottom:l.top+120/k;
+        if(l.img){g.save();g.beginPath();g.rect(l.x,y,l.w,hh);g.clip();for(let a=0;a<l.w;a+=40)for(let b=0;b<hh;b+=40)g.drawImage(l.img,l.x+a,y+b,40.5,40.5);g.fillStyle='#22c55e';g.fillRect(l.x,y,l.w,8);g.restore()}
+        else{g.fillStyle='#92400e';g.fillRect(l.x,y,l.w,hh);g.fillStyle='#22c55e';g.fillRect(l.x,y,l.w,9)}
+      }
+      for(const c of G.coins)if(!c.got){if(c.img)drawImg(c.img,c.x-12,-c.y-12,24,24);else{g.fillStyle='#facc15';g.strokeStyle='#a16207';g.lineWidth=3;g.beginPath();g.arc(c.x,-c.y,10,0,7);g.fill();g.stroke()}}
+      for(const m of G.goals){if(m.img)drawImg(m.img,m.x,-m.y-60,40,60);else{g.fillStyle='#e5e7eb';g.fillRect(m.x,-m.y-60,4,60);g.fillStyle='#ef4444';g.beginPath();g.moveTo(m.x+4,-m.y-60);g.lineTo(m.x+32,-m.y-49);g.lineTo(m.x+4,-m.y-38);g.fill()}}
+      g.save();g.translate(h.x+W/2,-h.y);g.scale(h.face,1);
+      if(h.img)drawImg(h.img,-24,-H-4,48,H+4);else{g.fillStyle='#3b82f6';g.fillRect(-W/2,-H,W,H);g.fillStyle='#fff';g.fillRect(3,-H+10,8,8)}
+      g.restore();
+      if(G.coins.length){g.setTransform(r,0,0,r,0,0);g.font='bold 18px monospace';g.fillStyle='#000a';g.fillRect(8,8,150,30);g.fillStyle='#fff';g.fillText('Teňňe: '+G.got+'/'+G.coins.length,16,29)}
+    }
+    function frame(t){
+      if(job.stop||game!==G)return;
+      acc+=Math.min(100,prev?t-prev:17);prev=t;
+      while(acc>=16.6){step();acc-=16.6}
+      render();requestAnimationFrame(frame);
+    }
+    G.state=()=>h;requestAnimationFrame(frame);window.tpdGame=G;
+  }
+  const keys=e=>{const k={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',' ':'up'}[e.key];if(k&&game&&!job.stop){game.keys[k]=e.type==='keydown';if(k==='up'&&e.type==='keydown'&&!e.repeat)game.jump=true;e.preventDefault()}};
+  window.onkeydown=window.onkeyup=keys;
+  const io={
+    game:async(c,v,ref,fn,line)=>{
+      let img=null;
+      if(ref){img=new Image();img.src=picture(ref,line);try{await img.decode()}catch(e){throw new TErr('Surat açylmady: '+ref,line)}}
+      if(!game)game=makeGame();
+      else if(!game.c.isConnected)game=makeGame();
+      if(c==='zemin'){const[x,top,w]=v,floating=top>100;game.land.push({x,top,w,img,floating,bottom:floating?top-22:-1000})}
+      else if(c==='gahryman'){const[x,y]=v;game.hero={x,y,sx:x,sy:y,vy:0,face:1,img}}
+      else(c==='tenne'?game.coins:game.goals).push({x:v[0],y:v[1],img,fn});
+    },
+    stopped:()=>job.stop,
+    load:k=>{const d=memory();return Object.hasOwn(d,k)?d[k]:undefined},
+    save:(k,v)=>{const d=memory();if(v===undefined)delete d[k];else Object.defineProperty(d,k,{value:v,enumerable:true,writable:true,configurable:true});put(memKey,JSON.stringify(d))},
+    print:t=>{last=add(t);while(out.childElementCount>500){const x=[...out.children].find(e=>e.tagName==='DIV'&&!e.id&&!e.querySelector('input'));if(!x)break;x.remove()}},
+    ask:q=>new Promise(res=>{
+      const d=add(q),i=document.createElement('input');last=d;i.enterKeyHint='send';d.appendChild(i);i.focus();
+      job.cancel=()=>{i.disabled=true;res('')};
+      i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i.disabled=true;i.blur();res(i.value)}};
+    }),
+    image:async(ref,line)=>{const i=new Image();i.src=picture(ref,line);out.appendChild(i);last=i;try{await i.decode()}catch(e){}},
+    background:(v,line)=>{
+      const c=COLORS[norm(v)]||(v.startsWith('#')?v:null);
+      if(c)out.style.background=c;else{out.style.backgroundImage='url("'+picture(v,line)+'")'}
+    },
+    clear:()=>{out.textContent='';out.classList.remove('game');cv=null;last=null;game=null},
+    style:o=>Object.assign((last||out).style,o),
+    button:(label,fn)=>{
+      const b=document.createElement('button');b.textContent=label;out.appendChild(b);last=b;
+      b.onclick=()=>{queue=queue.then(()=>{if(!job.stop)return fn()}).catch(fail)};
+    },
+    draw:async(c,v)=>{
+      if(!cv){cv=document.createElement('canvas');cv.width=cv.height=320;out.appendChild(cv);g=cv.getContext('2d');x=y=160;a=-90;moves=0;lines=[];scene();cv.scrollIntoView({block:'nearest'});await new Promise(r=>setTimeout(r,300))}
+      last=cv;
+      if(c==='saga')a+=v;else if(c==='cepe')a-=v;
+      else{const d=c==='yza'?-v:v,nx=x+d*Math.cos(a*Math.PI/180),ny=y+d*Math.sin(a*Math.PI/180);lines.push([x,y,nx,ny]);x=nx;y=ny}
+      scene();
+      if(++moves<40)await new Promise(r=>setTimeout(r,250));else if(moves%5===0)await new Promise(r=>setTimeout(r,16));
+    }
+  };
+  let interactive=false;const make=io.button;io.button=(l,f)=>{interactive=true;make(l,f)};
+  queue=(async()=>{
+    const prog=parse(source);
+    if(prog.title)$('title').textContent=prog.title;
+    await run(prog,io);
+    if(game&&!job.stop)play(game);
+    if(!job.stop&&!game&&!interactive&&!out.style.length&&!out.querySelector('img'))add('Tamamlandy','dim').insertAdjacentHTML('afterbegin',IC.ok);
+  })().catch(fail);
+}
+
+
+const text=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+(async()=>{
+  try{
+    const q=new URLSearchParams(location.search),id=q.get('p')||'';let p;
+    if(q.has('test'))p=JSON.parse(localStorage.getItem('tpd-test'));
+    else{
+      if(!/^[a-z0-9-]+$/.test(id))throw 0;
+      const r=await fetch('taslama-'+id+'.json',{cache:'no-cache'});if(!r.ok)throw 0;p=await r.json();
+    }
+    store='tpd:'+p.id+':';openPath=p.main;code.value=text(p.code);
+    for(const[k,v]of Object.entries(p.assets||{}))FS.set(k,{path:k,data:v});
+    const key='.data|'+p.main.slice(0,p.main.lastIndexOf('/')+1).replace(/\//g,'|');
+    try{const d=localStorage.getItem(store+key);if(d)FS.set(key,{path:key,data:d})}catch(e){}
+    start();
+  }catch(e){add('Taslama açylmady. Internedi barlap, gaýtadan synanyşyň.','err')}
+})();
+</script></body></html>

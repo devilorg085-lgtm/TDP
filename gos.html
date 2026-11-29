@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TPD proje ekleme</title>
+<style>body{background:#0b0910;color:#fff;font:16px/1.5 system-ui;max-width:480px;margin:auto;padding:16px}input,textarea{width:100%;box-sizing:border-box;background:#15121e;color:#fff;border:1px solid #463d62;border-radius:10px;padding:10px;margin:4px 0 10px;font:inherit}input[type=checkbox]{width:auto}button{background:#6d28d9;color:#fff;border:0;border-radius:10px;padding:12px;width:100%;margin:5px 0;font:inherit}#list div{display:flex;gap:8px;align-items:center;border-bottom:1px solid #332c4a}#list span{flex:1}#list button{width:auto}iframe{width:100%;height:70vh;border:1px solid #463d62}#msg{color:#facc15}</style></head><body>
+<h2>Proje ekle</h2>
+<label>Gelen dosya (.tpd veya .zip)<input type="file" id="f" accept=".tpd,.zip"></label>
+<label>Sahibinin adı<input id="owner"></label><label>Proje adı<input id="name"></label><label>Açıklama<textarea id="about"></textarea></label>
+<label><input type="checkbox" id="open" checked> Kod görünsün (açık)</label>
+<button id="test">1. Dene</button><button id="add">2. Listeye ekle ve proje dosyasını indir</button><button id="save">3. taslamalar.json indir</button>
+<p id="msg"></p><div id="view"></div><h3>Yayındaki liste</h3><div id="list"></div>
+<script>
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;let list=null;
+const isImg=n=>/\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(n);
+const mime=n=>({svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg'})[n.split('.').pop().toLowerCase()]||'image/'+n.split('.').pop().toLowerCase();
+const toB64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+async function unzip(buf){
+  const d=new DataView(buf),u=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw Error('Zip okunamadı');const out={};let p=d.getUint32(e+16,true);
+  for(let i=0;i<d.getUint16(e+10,true);i++){
+    const method=d.getUint16(p+10,true),size=d.getUint32(p+20,true),n=d.getUint16(p+28,true),x=d.getUint16(p+30,true),c=d.getUint16(p+32,true),at=d.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+n));p+=46+n+x+c;
+    if(name.endsWith('/')||name.startsWith('__MACOSX'))continue;
+    const start=at+30+d.getUint16(at+26,true)+d.getUint16(at+28,true);let data=u.slice(start,start+size);
+    if(method===8)data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if(method!==0)throw Error('Desteklenmeyen zip');
+    out[name]=data;
+  }
+  return out;
+}
+async function build(){
+  const f=$('f').files[0];if(!f)throw Error('Dosya seç');
+  const files=/\.zip$/i.test(f.name)?await unzip(await f.arrayBuffer()):{[f.name]:new Uint8Array(await f.arrayBuffer())};
+  const codes=Object.keys(files).filter(n=>/\.tpd$/i.test(n)).sort((a,b)=>a.split('/').length-b.split('/').length||a.localeCompare(b));
+  if(!codes.length)throw Error('İçinde .tpd dosyası yok');
+  let main=codes[0];
+  if(codes.length>1){main=prompt('Hangi dosya çalışsın?\n'+codes.join('\n'),main);if(!codes.includes(main))throw Error('Dosya seçilmedi')}
+  const assets={};for(const[n,d]of Object.entries(files))if(isImg(n))assets[n]='data:'+mime(n)+';base64,'+toB64(d);
+  const owner=$('owner').value.trim(),name=$('name').value.trim();if(!owner||!name)throw Error('Sahip ve proje adı gerekli');
+  const now=new Date(),date=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+  const text=new TextDecoder().decode(files[main]).replace(/^﻿/,'').replace(/\r/g,'');
+  return{id:'p'+now.getTime().toString(36),owner,name,date,open:$('open').checked,about:$('about').value.trim(),main,code:toB64(new TextEncoder().encode(text)),assets};
+}
+function download(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));a.download=name;a.click()}
+function draw(){
+  $('list').replaceChildren(...list.map(p=>{const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('button');s.textContent=p.name+' ('+p.owner+')';b.textContent='Kaldır';
+    b.onclick=()=>{if(confirm(p.name+' listeden kaldırılsın mı?')){list=list.filter(x=>x!==p);draw();say('Kaldırıldı. taslamalar.json indirip GitHub\'a yükle, taslama-'+p.id+'.json dosyasını da sil.')}};d.append(s,b);return d}));
+}
+const act=fn=>async()=>{try{say('');if(!list)throw Error('Liste yüklenemedi. Sayfayı yenile.');await fn()}catch(e){say(e.message)}};
+$('test').onclick=act(async()=>{localStorage.setItem('tpd-test',JSON.stringify(await build()));const i=document.createElement('iframe');i.src='player.html?test=1&t='+Date.now();$('view').replaceChildren(i)});
+$('add').onclick=act(async()=>{const p=await build();download('taslama-'+p.id+'.json',p);const{main,code,assets,...meta}=p;list.push(meta);draw();$('f').value='';say('Eklendi. Bitince 3. düğmeye bas, iki dosyayı da GitHub\'a yükle.')});
+$('save').onclick=act(async()=>download('taslamalar.json',list));
+fetch('taslamalar.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>{list=l;draw()}).catch(()=>say('Liste yüklenemedi. Sayfayı yenile.'));
+</script></body></html>
