@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /gos
+Disallow: /player
+
+Sitemap: https://tpdhub.netlify.app/sitemap.xml
