@@ -95,3 +95,6 @@ pre.code{background:#0d0b13;border:1px solid #2f2942;border-radius:12px;padding:
 .ph button{width:44px;height:40px;display:flex;align-items:center;justify-content:center}
 #pframe{flex:1;min-height:0}#pframe iframe{width:100%;height:100%;border:0;display:block}
 #app{overflow:clip}
+
+.cta a{flex-direction:column;line-height:1.1}
+.cta a small{font-size:12px;font-weight:400;opacity:.85;margin-top:2px}.cta a small:empty{display:none}

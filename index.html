@@ -27,7 +27,7 @@
 <main class="view on" id="home">
   <div id="hero"><img src="hero.jpg" alt="TPD iki telefonda"></div>
   <div class="title"><h1>TPD</h1><p>Türkmençe Programmirleme Dili</p><p>Türkmenistanda ilkinji we ýeke-täk</p></div>
-  <div class="cta"><a href="#yukle">Ýüklemek</a><a href="test.html">Test etmek</a></div>
+  <div class="cta"><a id="dl" href="TPD-Editor.apk" download>Ýüklemek<small id="cnt"></small></a><a href="test.html">Test etmek</a></div>
   <!-- 3 slaýd: slayd1, slayd2, slayd3 atly suratlary ýükle (.jpg, .png ýa-da .webp) -->
   <div id="shots">
     <button class="slide"><img src="slayd1.jpg" alt="Sada, çalt, durnukly"></button>
@@ -35,26 +35,49 @@
     <button class="slide"><img src="slayd3.jpg" alt="Öz taslamaňy paýlaş"></button>
   </div>
   <div id="faq">
-<div class="item"><button class="q" aria-expanded="false" aria-controls="a0">TPD näme?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a0">TPD buýruklary türkmen dilinde ýazylýan programmirleme dili. Kody telefonda, brauzeriň içinde ýazyp, şol bada işledip bilersiňiz.</div></div>
-<div class="item"><button class="q" aria-expanded="false" aria-controls="a1">TPD bilen näme edip bolar?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a1">Hasap we synag programmalary, sanawlar, düwmeli sahypalar, suratlar we ýönekeý oýunlar ýasap bolýar. Utuklary ýatda saklap hem bolýar.</div></div>
-<div class="item"><button class="q" aria-expanded="false" aria-controls="a2">TPD-niň maksady näme?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a2">Programmirlemäni öz dilimizde, aňsat we gyzykly öwretmek.</div></div>
-<div class="item"><button class="q" aria-expanded="false" aria-controls="a3">Näme üçin TPD?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a3">Iňlis dilini bilmek hökman däl. Buýruklar gysga we düşnükli, kompýuter hem gerek däl.</div></div>
+<div class="item"><button class="q" aria-expanded="false" aria-controls="a0">TPD näme?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a0">TPD (Türkmençe Programmirleme Dili) — türkmen dilinde kod ýazmak we programmirlemegi öwrenmek üçin döredilen başlangyç programmirleme dilidir. Ol ulanyjylara öz ene dilinde programma döretmäge mümkinçilik berýär.</div></div>
+<div class="item"><button class="q" aria-expanded="false" aria-controls="a1">TPD bilen näme edip bolar?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a1">TPD arkaly dürli programmalary, kiçi oýunlary, matematiki hasaplamalary we interaktiw taslamalary döretmek bolýar. Şeýle hem şertler, gaýtalamalar we funksiýalar bilen işlemek mümkin.</div></div>
+<div class="item"><button class="q" aria-expanded="false" aria-controls="a2">TPD-niň maksady näme?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a2">TPD-niň esasy maksady programmirlemegi has elýeterli we düşnükli etmekdir. Esasan hem iňlis dilini bilmeýän ýa-da programmirlemä täze başlaýan adamlara öz ene dilinde öwrenmäge we döretmäge mümkinçilik bermekdir.</div></div>
+<div class="item"><button class="q" aria-expanded="false" aria-controls="a3">Näme üçin TPD?<svg viewBox="0 0 24 24"><path d="M3 8l9 8 9-8"/></svg></button><div class="a" id="a3">Sebäbi programmirlemek üçin hökman iňlis dilini bilmek zerur däl. TPD bilen öz ene diliňde öwrenip, pikirleriňi taslamalara öwrüp bilersiň. Täze zatlary döretmek üçin ilkinji ädimi öz diliňde ädip bilersiň!</div></div>
   </div>
 </main>
 
-<section class="view" id="yukle" aria-label="Ýüklemek"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Ýüklemek</h2></div><div class="body"><a class="big" href="TPD-Editor.apk" download>TPD Editor ýükle (APK)</a></div></section>
 <section class="view" id="taslamalar" aria-label="Taslamalar"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Taslamalar</h2></div><div class="body"><a class="big" href="#iber">Öz taslamaňy iber</a><div id="plist"></div></div></section>
 <section class="view" id="taslama" aria-label="Taslama"><div class="top"><a href="#taslamalar" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Taslama</h2></div><div class="body"><div id="pbody"></div></div></section>
 <section class="view" id="iber" aria-label="Taslama iber"><div class="top"><a href="#taslamalar" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Taslama iber</h2></div><div class="body"><p>Taslamaňyz barlanandan soň sahypada çykýar.</p><form name="taslama" method="POST" data-netlify="true" netlify-honeypot="bot" enctype="multipart/form-data" class="send"><input type="hidden" name="form-name" value="taslama"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><label>Adyňyz (sahypada görner)<input name="at" required maxlength="40"></label><label>Taslamanyň ady<input name="proje" required maxlength="60"></label><label>Düşündiriş<textarea name="dusundiris" required maxlength="600"></textarea></label><label>Kod faýly (.tpd ýa-da .zip, iň köp 7 MB)<input type="file" name="fayl" accept=".tpd,.zip" required></label><fieldset><legend>Kod görünsinmi?</legend><label class="pick"><input type="radio" name="kod" value="acyk" checked><span><b>Açyk</b> Beýlekiler kody görüp we göçürip bilýär</span></label><label class="pick"><input type="radio" name="kod" value="yapyk"><span><b>Ýapyk</b> Diňe programma işledilýär, kod görkezilmeýär</span></label></fieldset><label class="pick"><input type="checkbox" name="razy" value="hawa" required><span>Bu meniň öz taslamam, sahypada paýlaşylmagyna razy</span></label><button class="big" type="submit">Ibermek</button><p class="state" role="status"></p></form></div></section>
 <section class="view" id="sikayet" aria-label="Şikaýet"><div class="top"><a href="#taslamalar" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Şikaýet</h2></div><div class="body"><p id="rname"></p><form name="sikayet" method="POST" data-netlify="true" netlify-honeypot="bot" class="send"><input type="hidden" name="form-name" value="sikayet"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><input type="hidden" name="taslama" id="rid"><label>Sebäbi<select name="sebap" required><option value="">Saýlaň</option><option>Bu meniň taslamam</option><option>Ýaramaz mazmun</option><option>Işlemeýär</option><option>Başga</option></select></label><label>Düşündiriş<textarea name="dusundiris" maxlength="1000"></textarea></label><button class="big" type="submit">Ibermek</button><p class="state" role="status"></p></form></div></section>
-<section class="view" id="barada" aria-label="TPD barada"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>TPD barada</h2></div><div class="body"><div><h3>TPD näme?</h3><p>TPD buýruklary türkmen dilinde ýazylýan programmirleme dili. Kody telefonda, brauzeriň içinde ýazyp, şol bada işledip bilersiňiz.</p></div><div><h3>TPD bilen näme edip bolar?</h3><p>Hasap we synag programmalary, sanawlar, düwmeli sahypalar, suratlar we ýönekeý oýunlar ýasap bolýar. Utuklary ýatda saklap hem bolýar.</p></div><div><h3>TPD-niň maksady näme?</h3><p>Programmirlemäni öz dilimizde, aňsat we gyzykly öwretmek.</p></div><div><h3>Näme üçin TPD?</h3><p>Iňlis dilini bilmek hökman däl. Buýruklar gysga we düşnükli, kompýuter hem gerek däl.</p></div></div></section>
-<section class="view" id="aragatnasyk" aria-label="Aragatnaşyk"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Aragatnaşyk</h2></div><div class="body"><p>Sorag we teklipler üçin bize ýazyň.</p><a class="row" href="mailto:creatorpegi@gmail.com"><span><b>E-poçta</b><small>creatorpegi@gmail.com</small></span></a><a class="big grey" href="#seslenme">Seslenme ýaz</a></div></section>
-<section class="view" id="seslenme" aria-label="Seslenme"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Seslenme</h2></div><div class="body"><p>Ýalňyşlyk tapdyňyzmy ýa-da teklibiňiz barmy? Ýazyň.</p><form name="seslenme" method="POST" data-netlify="true" netlify-honeypot="bot" class="send"><input type="hidden" name="form-name" value="seslenme"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><label>Adyňyz<input name="at" maxlength="60"></label><label>Hatyňyz<textarea name="hat" required maxlength="2000"></textarea></label><button class="big" type="submit">Ibermek</button><p class="state" role="status"></p></form></div></section>
+
+<section class="view" id="barada" aria-label="Barada"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Barada</h2></div><div class="body">
+<!-- Bu bölümi öz sözleriň bilen çalyş. Her <div> bir bölüm: <h3> sözbaşy, <p> tekst. -->
+<div>
+    <h3>TPD barada</h3>
+
+    <p>
+        TPD (Türkmençe Programmirleme Dili) - Turkmenistanda ilkinji we ýeke-täk programmirleme dilidir! Ol programmirlemegi türkmen dilinde öwrenmek we döretmek isleýänler üçin döredilen programmirleme dilidir.
+    </p>
+
+    <p>
+        TPD-niň esasy maksady programmirlemegi iňlis dili bilmezden hem elýeterli we düşnükli etmekdir. Ol ulanyjylara öz ene dilinde kod ýazmaga, dürli taslamalary döretmäge we programmirleme dünýäsini öwrenmäge mümkinçilik berýär.
+    </p>
+
+    <p>
+        TPD diňe bir programma dili bolman, eýsem türkmen dilinde tehnologiýany ösdürmek we täze döredijilere mümkinçilik döretmek ugrunda alnyp barylýan taslamadyr.
+    </p>
+
+    <p>
+        Oka! Öwren! Döret! Ösdür! 🇹🇲
+    </p>
+</div>
+<div><h3>Awtor barada</h3><p>Salam! Men TPD taslamasynyň döredijisi Pälwan A.</p><p>Tehnologiýa we programma döretmek bilen gyzyklanýaryn. TPD-ni döretmek pikirim türkmen dilinde programmirlemegiň hem mümkin we elýeterli bolup biljekdigini subut etmek üçin başladym. Esasy maksadym men ýaly tehnologiýa gyzyklanýanlar emma nireden başlajakdygyny bilmeýänler üçin ýeňillik döretmek.</p><p>Bu taslamany öz güýjüm we höwesim bilen ösdürýärin. Eger-de ýalňyşlyk ýa-da kontent teklibiňiz bolsa Teswir bölüminden ýazyp ibermegiňizi isleýärin. Siziň teswirleriňiz esasynda TPD taslamasy has gowy derejelere çykyp biler!</p><p>Diňe öňe! Yza ýol ýok! 🇹🇲</p></div>
+</section>
+<section class="view" id="teswir" aria-label="Teswir"><div class="top"><a href="#" aria-label="Yza"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h2>Teswir</h2></div><div class="body"><p>Ýalňyşlyk tapdyňyzmy, sorag ýa-da teklibiňiz barmy? Aşakda ýazyň ýa-da poçta iberiň.</p>
+<form name="seslenme" method="POST" data-netlify="true" netlify-honeypot="bot" class="send"><input type="hidden" name="form-name" value="seslenme"><p hidden><input name="bot" tabindex="-1" autocomplete="off"></p><label>Adyňyz<input name="at" maxlength="60"></label><label>Hatyňyz<textarea name="hat" required maxlength="2000"></textarea></label><button class="big" type="submit">Ibermek</button><p class="state" role="status"></p></form>
+<a class="row" href="mailto:creatorpegi@gmail.com"><span><b>E-poçta</b><small>creatorpegi@gmail.com</small></span></a></div></section>
 
 <div id="veil"></div>
 <nav id="drawer" aria-label="Menýu">
 <button id="closem" aria-label="Ýap"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-<a href="#">Baş sahypa</a><a href="#taslamalar">Taslamalar</a><a href="sapaklar.html">Okuw</a><a href="#yukle">Ýüklemek</a><a href="#barada">TPD barada</a><a href="#aragatnasyk">Aragatnaşyk</a><a href="#seslenme">Seslenme</a>
+<a href="#">Baş sahypa</a><a href="#taslamalar">Taslamalar</a><a href="sapaklar.html">Sapaklar</a><a href="sozluk.html">Sözlük</a><a href="#barada">Barada</a><a href="#teswir">Teswir</a>
 </nav>
 <div id="play"><div class="ph"><button id="pclose" aria-label="Ýap"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><b id="pname"></b><button id="pagain" aria-label="Täzeden"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.5-5.8M20 3v5h-5"/></svg></button></div><div id="pframe"></div></div>
 <div id="full"><img alt=""></div>

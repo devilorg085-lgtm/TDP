@@ -110,3 +110,15 @@ document.querySelectorAll('.slide img').forEach((img,i)=>{
   img.addEventListener('error',next);
   if(img.complete&&!img.naturalWidth)next();
 });
+
+// ýüklenen sany (Netlify Function: /api/dl). Ýalňyşlyk bolsa san görkezilmeýär.
+(function(){
+  const cnt=document.getElementById('cnt'),dl=document.getElementById('dl');if(!cnt||!dl)return;
+  const show=n=>{if(typeof n==='number')cnt.textContent=n+' gezek ýüklendi'};
+  fetch('/api/dl').then(r=>r.ok?r.json():null).then(d=>d&&show(d.n)).catch(()=>{});
+  dl.addEventListener('click',()=>{
+    let done=false;try{done=localStorage.getItem('tpd-dl')==='1'}catch(e){}
+    if(done)return;
+    fetch('/api/dl',{method:'POST',keepalive:true}).then(r=>r.ok?r.json():null).then(d=>{if(d){show(d.n);try{localStorage.setItem('tpd-dl','1')}catch(e){}}}).catch(()=>{});
+  });
+})();
